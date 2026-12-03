@@ -68,8 +68,7 @@ To keep the solver fast and transparent, the current model assumes:
 
 Install `matplotlib` and run the model script:
 
-```
-pip install matplotlib
-python steam_heat_exchanger_design.py
 
+```
+python steam_heat_exchanger_design.py
 ```
