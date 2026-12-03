@@ -40,7 +40,7 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 2. **Coolant Selection - Water vs. Ethylene Glycol:** Water hits the $215^\circ\text{F}$ target with a shorter length design ($\sim 26\text{ ft}$ vs. $31\text{ ft}$), requires $\sim 3\times$ less coolant flow at $30\text{ ft}$, and cuts coolant pressure drop by $36\%$.
 
-3. **Identifying the Thermal Bottleneck:** Because gas-phase steam has a much lower convection coefficient ($h_p = 19.1\text{ BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$) than either liquid coolant, the inner steam side accounts for $\sim 95\%$ of total thermal resistance with water.
+3. **Identifying the Thermal Bottleneck:** Because gas-phase steam has a much lower convection coefficient ($h_p = 19.1\text{ BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$) than either liquid coolant, the inner steam side accounts for $\sim 95\%$% of total thermal resistance with water.
 
 ## Methodology & Governing Equations
 
