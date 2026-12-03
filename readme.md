@@ -64,7 +64,7 @@ To keep the solver fast and transparent, the current model assumes:
 
 * Sensible heat transfer only (no phase change)
 
-## Getting Started
+## Run it 
 
 Install `matplotlib` and run the model script:
 
