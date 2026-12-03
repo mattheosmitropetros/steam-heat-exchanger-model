@@ -2,9 +2,8 @@
 
 A modular, parametric Python tool for sizing and analyzing industrial double-pipe heat exchangers. Developed to extend a steady-state Excel course model into a standalone engineering design script, this project evaluates the thermal and hydraulic performance of a furnace exhaust cooler for safe carbon monoxide (CO) monitoring in a steel annealing facility.
 
-**Core Engineering Skills Demonstrated:** Heat Transfer & Fluid Mechanics • Thermal-Hydraulic Sizing • Parametric Tradeoff Analysis • Python & Matplotlib Automation • Process Safety Constraints
-
 ## Visual Summary
+<img width="2383" height="742" alt="steam_exchanger_design" src="https://github.com/user-attachments/assets/5c567d9e-9c9a-4027-af3a-30f33b99aaf6" />
 
 *Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop (*$\Delta P$*).*
 
