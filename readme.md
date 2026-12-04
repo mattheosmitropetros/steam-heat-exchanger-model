@@ -63,6 +63,8 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 * Sensible heat transfer only (no phase change)
 
+* Outer shell is insulated/adiabatic
+
 ## Source Code
 
 Install `matplotlib` and run the model script:
