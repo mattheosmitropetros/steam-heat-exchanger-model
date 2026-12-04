@@ -61,11 +61,11 @@ To keep the solver fast and transparent, the current model assumes:
 
 * Constant fluid properties evaluated at average bulk temperatures
 
-* Negligible fouling/smooth pipe walling
+* Negligible fouling
 
 * Sensible heat transfer only (no phase change)
 
-## Script
+## Source Code
 
 Install `matplotlib` and run the model script:
 
