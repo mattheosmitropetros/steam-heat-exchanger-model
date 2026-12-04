@@ -55,8 +55,6 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 ## Model Assumptions
 
-To keep the solver fast and transparent, the current model assumes:
-
 * Steady-state operation
 
 * Constant fluid properties evaluated at average bulk temperatures
