@@ -17,7 +17,7 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 * **Hydraulic Constraint:** Maintain low frictional pressure drop ($\Delta P < 1\text{ psi}$) to avoid choking exhaust flow or requiring oversized pumps
 
-* **Selected Hardware:** $3\text{"}$ inner pipe inside $4\text{"}$ outer pipe (Schedule 40 commercial steel, $\epsilon = 1.5 \times 10^{-4}\text{ ft}$), ASME B36.10M
+* **Selected Hardware:** $3\text{"}$ inner pipe inside $4\text{"}$ outer pipe (Schedule 40 commercial steel, $\epsilon = 1.5 \times 10^{-4}\text{ ft}$)
 
 * **Coolant Tradeoff:** Water vs. Ethylene Glycol in the annulus ($80^\circ\text{F}$ inlet, $6{,}000\text{ lbm/hr}$ baseline)
 
