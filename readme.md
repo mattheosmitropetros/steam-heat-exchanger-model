@@ -44,7 +44,7 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 ## Methodology & Governing Equations
 
-* **Convection (Dittus-Boelter):** $Nu = 0.023 \, Re^{0.8} Pr^n$ ($n = 0.3$ cooling, $n = 0.4$ heating)
+* **Convection (Dittus-Boelter):** $\text{Nu} = 0.023 \cdot \text{Re}^{0.8} \cdot \text{Pr}^{n}$ ($n = 0.3$ for cooling, $n = 0.4$ for heating)
 
 * **Overall Heat Transfer Coefficient:** $\dfrac{1}{U_o} = \dfrac{1}{h_p} + \dfrac{1}{h_a}$
 
