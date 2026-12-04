@@ -55,7 +55,7 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
   
 * **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \frac{L}{D} \cdot \frac{\rho V^2}{2}$ (converted to psi), switching between $f = 64/Re$ for laminar flow ($Re < 2{,}300$) and the Swamee-Jain correlation for transitional/turbulent flow ($Re \ge 2{,}300$).
   - *Annulus geometry:* Uses hydraulic diameter ($D_h$) for friction losses and equivalent diameter ($D_e$) for heat transfer.
-* Ideal Hydraulic Pumping Power: $\dot{W}_p = \dot{V} \cdot \Delta P = \left(\dfrac{\dot{m}/3600}{\rho}\right)(\Delta P \cdot 144)(1.3558)\ \text{[W]}$, representing ideal fluid power at $100\%$ pump efficiency to overcome straight-pipe frictional losses only (excluding minor losses from bends, valves, and motor efficiency)*
+*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop ($\Delta P$).*
   
 ## Model Assumptions
 
