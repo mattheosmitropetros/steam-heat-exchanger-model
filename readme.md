@@ -43,7 +43,7 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 ## Visual Summary
 <img width="2383" height="742" alt="steam_exchanger_design" src="https://github.com/user-attachments/assets/5c567d9e-9c9a-4027-af3a-30f33b99aaf6" />
-*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop ($\Delta P$).*
+*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop $\Delta P.*
 
 ## Methodology & Governing Equations
 
@@ -55,7 +55,7 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
   
 * **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \frac{L}{D} \cdot \frac{\rho V^2}{2}$ (converted to psi), switching between $f = 64/Re$ for laminar flow ($Re < 2{,}300$) and the Swamee-Jain correlation for transitional/turbulent flow ($Re \ge 2{,}300$).
   - *Annulus geometry:* Uses hydraulic diameter ($D_h$) for friction losses and equivalent diameter ($D_e$) for heat transfer.
-*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop $\Delta P$.*
+*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop $\Delta P.*
   
 ## Model Assumptions
 
