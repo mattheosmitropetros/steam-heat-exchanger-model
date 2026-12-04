@@ -61,7 +61,7 @@ To keep the solver fast and transparent, the current model assumes:
 
 * Constant fluid properties evaluated at average bulk temperatures
 
-* Negligible fouling and pipe wall conduction resistance
+* Negligible fouling/smooth pipe walling
 
 * Sensible heat transfer only (no phase change)
 
