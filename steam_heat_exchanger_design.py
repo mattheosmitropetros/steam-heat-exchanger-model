@@ -4,7 +4,7 @@ Project: Steel Annealing Furnace CO-Monitoring Exhaust Cooler
 
 Design Requirements:
 - Hot fluid: Furnace exhaust gas modeled as steam (1,100 lbm/hr at 380°F, ~1 atm)
-- Target hot outlet temperature: T2 <= 215°F (safe for CO gas monitoring, above 212°F condensation)
+- Target hot outlet temperature: T2 <= 215°F (safe for CO gas monitoring)
 - Compares Water vs. Ethylene Glycol as the liquid coolant in the annulus
 - Evaluates Counterflow & Parallel Flow, Heat Duty (q), and Darcy-Weisbach Pressure Drop (ΔP)
 - Generates scatter/line plots for Length and Coolant Flow Rate sensitivity
