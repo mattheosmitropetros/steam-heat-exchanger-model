@@ -3,9 +3,10 @@
 A modular, parametric Python tool for sizing and analyzing industrial double-pipe heat exchangers. Developed to extend a steady-state Excel course model into a standalone engineering design script, this project evaluates the thermal and hydraulic performance of a furnace exhaust cooler for safe carbon monoxide (CO) monitoring in a steel annealing facility.
 
 ## Interactive HX Calculator 
-https://mattheosmitropetros.github.io/steam-heat-exchanger-model/
+**[Launch the Live Heat Exchanger Calculator](https://mattheosmitropetros.github.io/steam-heat-exchanger-model/)** — adjust flow rates, temperatures, and fouling factors in real time to compare Water vs. Ethylene Glycol performance.
 
 ![Interactive Heat Exchanger Calculator](HXCalculator.png)
+
 ## Problem Statement & Design Constraints
 
 During steel coil annealing, natural gas furnaces emit hot exhaust gases that must be sampled to detect elevated CO levels from malfunctioning burners. To protect gas-monitoring sensors, the exhaust stream must be cooled before sampling without causing excessive backpressure:
