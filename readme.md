@@ -4,7 +4,7 @@ A modular, parametric Python tool for sizing and analyzing industrial double-pip
 
 ## Interactive HX Calculator 
 https://mattheosmitropetros.github.io/steam-heat-exchanger-model/
-
+https://github.com/mattheosmitropetros/steam-heat-exchanger-model/blob/main/HX%20Calculator%20.png?raw=true
 ## Problem Statement & Design Constraints
 
 During steel coil annealing, natural gas furnaces emit hot exhaust gases that must be sampled to detect elevated CO levels from malfunctioning burners. To protect gas-monitoring sensors, the exhaust stream must be cooled before sampling without causing excessive backpressure:
