@@ -1,4 +1,4 @@
-# Double-Pipe Heat Exchanger Thermal-Hydraulic Model
+# Double-Pipe Heat Exchanger Model
 
 A modular, parametric Python tool for sizing and analyzing industrial double-pipe heat exchangers. Developed to extend a steady-state Excel course model into a standalone engineering design script, this project evaluates the thermal and hydraulic performance of a furnace exhaust cooler for safe carbon monoxide (CO) monitoring in a steel annealing facility.
 
