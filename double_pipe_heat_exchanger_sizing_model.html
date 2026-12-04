@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Double-Pipe Heat Exchanger Sizing Calculator</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Clean Technical Documentation Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Double-Pipe Heat Exchanger Sizing Calculator
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">
+        Sizes a counterflow double-pipe heat exchanger (3-inch Schedule 40 carbon steel inner pipe inside a 4-inch Schedule 40 outer pipe) to cool superheated steam to a target outlet temperature. Adjust the operating conditions below to calculate the required pipe length, steam and coolant pressure drops, and the dominant thermal resistance.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+    <!-- How It Works & Geometry Reference Box -->
+    <section class="bg-white border border-slate-200 rounded-md p-4 sm:p-5">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+        How It Works &amp; Fixed Pipe Geometry
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+        <div class="border-l-2 border-slate-300 pl-3">
+          <div class="font-semibold text-slate-900">Inner Pipe (Hot Side)</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">
+            Superheated steam flowing through a 3&quot; Schedule 40 pipe (<span class="font-mono text-slate-800">ID = 3.068 in</span>, <span class="font-mono text-slate-800">OD = 3.500 in</span>).
+          </p>
+        </div>
+        <div class="border-l-2 border-slate-300 pl-3">
+          <div class="font-semibold text-slate-900">Outer Annulus (Cold Side)</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">
+            Liquid coolant flowing counterflow through the annular gap inside a 4&quot; Schedule 40 pipe (<span class="font-mono text-slate-800">ID = 4.026 in</span>, <span class="font-mono text-slate-800">D<sub>h</sub> = 0.526 in</span>, <span class="font-mono text-slate-800">D<sub>e</sub> = 1.131 in</span>).
+          </p>
+        </div>
+        <div class="border-l-2 border-slate-300 pl-3">
+          <div class="font-semibold text-slate-900">Governing Physics</div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">
+            Dittus-Boelter convection (<span class="font-mono text-slate-800">n = 0.3</span> cooling steam, <span class="font-mono text-slate-800">n = 0.4</span> heating coolant), counterflow LMTD sizing, and Darcy-Weisbach pressure drop using Swamee-Jain (<span class="font-mono text-slate-800">Re &ge; 2,300</span>) or <span class="font-mono text-slate-800">64/Re</span> (<span class="font-mono text-slate-800">Re &lt; 2,300</span>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Operating Inputs -->
+      <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-md p-5 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <h2 class="text-base font-semibold text-slate-900">Operating Inputs</h2>
+          <button
+            id="btn-reset"
+            type="button"
+            class="text-xs font-medium text-blue-800 hover:text-blue-900 border border-slate-300 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 rounded transition-colors"
+          >
+            Reset Defaults
+          </button>
+        </div>
+
+        <!-- 1. Annulus Coolant -->
+        <div>
+          <label for="coolant-select" class="block text-sm font-medium text-slate-900">
+            Annulus Coolant
+          </label>
+          <select
+            id="coolant-select"
+            class="mt-1.5 w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-800 focus:outline-none"
+          >
+            <option value="water" selected>Water</option>
+            <option value="glycol">Ethylene Glycol (50%)</option>
+          </select>
+          <p class="mt-1 text-xs text-slate-500">
+            Liquid flowing in the outer annulus that absorbs heat from the steam.
+          </p>
+        </div>
+
+        <!-- 2. Steam Mass Flow Rate -->
+        <div class="pt-1 border-t border-slate-100">
+          <div class="flex justify-between items-baseline">
+            <label for="m-steam" class="text-sm font-medium text-slate-900">
+              Steam Mass Flow Rate
+            </label>
+            <span class="text-sm font-mono font-semibold text-slate-900">
+              <span id="val-m-steam">1,100</span> <span class="text-xs font-sans font-normal text-slate-500">lbm/hr</span>
+            </span>
+          </div>
+          <input
+            id="m-steam"
+            type="range"
+            min="500"
+            max="1800"
+            step="50"
+            value="1100"
+            class="mt-2 w-full accent-blue-800 cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] font-mono text-slate-400">
+            <span>500</span>
+            <span>1,100</span>
+            <span>1,800</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">
+            Mass flow of superheated steam through the 3-inch inner pipe.
+          </p>
+        </div>
+
+        <!-- 3. Coolant Mass Flow Rate -->
+        <div class="pt-1 border-t border-slate-100">
+          <div class="flex justify-between items-baseline">
+            <label for="m-coolant" class="text-sm font-medium text-slate-900">
+              Coolant Mass Flow Rate
+            </label>
+            <span class="text-sm font-mono font-semibold text-slate-900">
+              <span id="val-m-coolant">6,000</span> <span class="text-xs font-sans font-normal text-slate-500">lbm/hr</span>
+            </span>
+          </div>
+          <input
+            id="m-coolant"
+            type="range"
+            min="2000"
+            max="12000"
+            step="250"
+            value="6000"
+            class="mt-2 w-full accent-blue-800 cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] font-mono text-slate-400">
+            <span>2,000</span>
+            <span>6,000</span>
+            <span>12,000</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">
+            Mass flow of liquid coolant through the outer annulus.
+          </p>
+        </div>
+
+        <!-- 4. Steam Inlet & Target Outlet Temps -->
+        <div class="pt-1 border-t border-slate-100">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="t-steam-in" class="block text-sm font-medium text-slate-900">
+                Steam Inlet (&deg;F)
+              </label>
+              <input
+                id="t-steam-in"
+                type="number"
+                step="1"
+                value="350.0"
+                class="mt-1 w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono text-slate-900 focus:border-blue-800 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="t-steam-out" class="block text-sm font-medium text-slate-900">
+                Steam Outlet (&deg;F)
+              </label>
+              <input
+                id="t-steam-out"
+                type="number"
+                step="1"
+                value="215.0"
+                class="mt-1 w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono text-slate-900 focus:border-blue-800 focus:outline-none"
+              />
+            </div>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">
+            Entering steam temperature and desired exit temperature.
+          </p>
+        </div>
+
+        <!-- 5. Coolant Inlet Temp -->
+        <div class="pt-1 border-t border-slate-100">
+          <label for="t-cool-in" class="block text-sm font-medium text-slate-900">
+            Coolant Inlet Temp (&deg;F)
+          </label>
+          <input
+            id="t-cool-in"
+            type="number"
+            step="1"
+            value="70.0"
+            class="mt-1 w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono text-slate-900 focus:border-blue-800 focus:outline-none"
+          />
+          <p class="mt-1 text-xs text-slate-500">
+            Entering temperature of the liquid coolant.
+          </p>
+        </div>
+
+        <!-- 6. Fouling Resistance R_f -->
+        <div class="pt-1 border-t border-slate-100">
+          <div class="flex justify-between items-baseline">
+            <label for="fouling" class="text-sm font-medium text-slate-900">
+              Fouling Resistance R<sub>f</sub>
+            </label>
+            <span class="text-sm font-mono font-semibold text-slate-900">
+              <span id="val-fouling">0.0000</span>
+            </span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono">(hr&middot;ft&sup2;&middot;&deg;F)/BTU</div>
+          <input
+            id="fouling"
+            type="range"
+            min="0"
+            max="0.0050"
+            step="0.0005"
+            value="0"
+            class="mt-2 w-full accent-slate-700 cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] font-mono text-slate-400">
+            <span>0.0000</span>
+            <span>0.0025</span>
+            <span>0.0050</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">
+            Extra insulating resistance from mineral scale or soot buildup over time (0 = clean pipe).
+          </p>
+        </div>
+
+        <!-- 7. Pipe Wall Roughness -->
+        <div class="pt-1 border-t border-slate-100">
+          <label for="roughness" class="block text-sm font-medium text-slate-900">
+            Pipe Wall Roughness &epsilon; (ft)
+          </label>
+          <input
+            id="roughness"
+            type="number"
+            step="0.00001"
+            min="0"
+            value="0.00015"
+            class="mt-1 w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono text-slate-900 focus:border-blue-800 focus:outline-none"
+          />
+          <p class="mt-1 text-xs text-slate-500">
+            Internal surface roughness (0.00015 ft is standard for new commercial carbon steel).
+          </p>
+        </div>
+      </aside>
+
+      <!-- Right Column: Results, Breakdown, Chart, Diagnostics -->
+      <section class="lg:col-span-8 space-y-6">
+
+        <!-- Thermodynamic Warning Banner -->
+        <div
+          id="alert-banner"
+          class="hidden border border-red-300 bg-red-50 rounded-md p-4 text-sm text-red-900"
+          role="alert"
+        >
+          <div class="font-semibold">Temperature Cross / Invalid Operating Condition</div>
+          <p id="alert-message" class="mt-1 text-xs text-red-800">
+            Coolant flow rate is too low or inlet temperature is too high to achieve the target steam outlet temperature.
+          </p>
+        </div>
+
+        <!-- 4 Clean Bordered Stat Cards (No Icons) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Card 1: Required Pipe Length -->
+          <div class="bg-white border border-slate-200 rounded-md p-4 flex flex-col justify-between">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Required Pipe Length
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="kpi-length" class="text-2xl font-mono font-bold text-slate-900">--</span>
+              <span class="text-sm text-slate-500">ft</span>
+            </div>
+            <p class="mt-2 text-xs text-slate-500">
+              Straight length needed to hit target steam outlet temp
+            </p>
+          </div>
+
+          <!-- Card 2: Steam Velocity -->
+          <div class="bg-white border border-slate-200 rounded-md p-4 flex flex-col justify-between">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Steam Velocity
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="kpi-velocity" class="text-2xl font-mono font-bold text-slate-900">--</span>
+              <span class="text-sm text-slate-500">ft/s</span>
+            </div>
+            <p id="kpi-vel-status" class="mt-2 text-xs font-medium text-emerald-700">
+              Within 200 ft/s limit
+            </p>
+          </div>
+
+          <!-- Card 3: Frictional Pressure Drop -->
+          <div class="bg-white border border-slate-200 rounded-md p-4 flex flex-col justify-between">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Frictional Pressure Drop
+            </div>
+            <div class="mt-2 space-y-1 text-sm">
+              <div class="flex justify-between items-baseline">
+                <span class="text-xs text-slate-500">Steam &Delta;P:</span>
+                <span class="font-mono font-semibold text-slate-900"><span id="kpi-dp-steam">--</span> <span class="text-xs font-sans font-normal text-slate-500">psi</span></span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <span class="text-xs text-slate-500">Coolant &Delta;P:</span>
+                <span class="font-mono font-semibold text-slate-900"><span id="kpi-dp-coolant">--</span> <span class="text-xs font-sans font-normal text-slate-500">psi</span></span>
+              </div>
+            </div>
+            <p class="mt-2 text-xs text-slate-500">
+              Darcy-Weisbach straight-pipe loss
+            </p>
+          </div>
+
+          <!-- Card 4: Gas-Side Thermal Resistance -->
+          <div class="bg-white border border-slate-200 rounded-md p-4 flex flex-col justify-between">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Gas-Side Resistance
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="kpi-gas-pct" class="text-2xl font-mono font-bold text-slate-900">--</span>
+              <span class="text-sm text-slate-500">%</span>
+            </div>
+            <p class="mt-2 text-xs text-slate-500">
+              Share of total resistance on the steam side
+            </p>
+          </div>
+        </div>
+
+        <!-- Thermal Resistance Breakdown -->
+        <div class="bg-white border border-slate-200 rounded-md p-5">
+          <div class="flex items-baseline justify-between mb-3">
+            <h2 class="text-base font-semibold text-slate-900">Thermal Resistance Breakdown</h2>
+            <span class="text-xs font-mono text-slate-500">Share of 1 / U<sub>o</sub></span>
+          </div>
+
+          <!-- Horizontal Stacked Bar -->
+          <div class="w-full h-5 bg-slate-100 border border-slate-300 rounded overflow-hidden flex">
+            <div id="bar-gas" class="bg-blue-800 h-full transition-all duration-200" style="width: 95%;"></div>
+            <div id="bar-liq" class="bg-slate-400 h-full transition-all duration-200" style="width: 5%;"></div>
+            <div id="bar-foul" class="bg-amber-600 h-full transition-all duration-200" style="width: 0%;"></div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-x-6 gap-y-2 mt-3 text-xs text-slate-700">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-blue-800 inline-block rounded-sm"></span>
+              <span>Inner Steam Convection: <strong id="leg-gas" class="font-mono">--%</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-slate-400 inline-block rounded-sm"></span>
+              <span>Outer Coolant Convection: <strong id="leg-liq" class="font-mono">--%</strong></span>
+            </div>
+            <div id="leg-foul-wrap" class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-amber-600 inline-block rounded-sm"></span>
+              <span>Fouling (R<sub>f</sub>): <strong id="leg-foul" class="font-mono">--%</strong></span>
+            </div>
+          </div>
+
+          <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+            Because steam is a gas with low thermal conductivity, the inner steam side typically accounts for ~95% of total heat transfer resistance.
+          </p>
+        </div>
+
+        <!-- Interactive Chart (Chart.js) -->
+        <div class="bg-white border border-slate-200 rounded-md p-5">
+          <div class="mb-3">
+            <h2 class="text-base font-semibold text-slate-900">
+              Required Pipe Length vs. Coolant Mass Flow Rate
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Compares Water (solid) vs. Ethylene Glycol 50% (dashed) at the current steam flow, temperatures, and fouling resistance.
+            </p>
+          </div>
+          <div class="relative w-full h-72 sm:h-80">
+            <canvas id="hxChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Detailed Engineering Diagnostics Table -->
+        <div class="bg-white border border-slate-200 rounded-md overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h2 class="text-base font-semibold text-slate-900">Detailed Engineering Diagnostics</h2>
+            <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600">
+              <span>Heat Duty Q: <strong id="diag-q" class="font-mono text-slate-900">--</strong> BTU/hr</span>
+              <span>Overall U<sub>o</sub>: <strong id="diag-uo" class="font-mono text-slate-900">--</strong> BTU/(hr&middot;ft&sup2;&middot;&deg;F)</span>
+              <span>LMTD: <strong id="diag-lmtd" class="font-mono text-slate-900">--</strong> &deg;F</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th class="px-5 py-3 font-semibold">Parameter</th>
+                  <th class="px-5 py-3 font-semibold text-right">Inner Pipe (Steam)</th>
+                  <th class="px-5 py-3 font-semibold text-right">Outer Annulus (Coolant)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-800">
+                <tr>
+                  <td class="px-5 py-2.5 text-slate-600">Bulk Velocity (ft/s)</td>
+                  <td id="tbl-vs" class="px-5 py-2.5 text-right font-mono">--</td>
+                  <td id="tbl-vc" class="px-5 py-2.5 text-right font-mono">--</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-2.5 text-slate-600">Reynolds Number (Re) &amp; Regime</td>
+                  <td id="tbl-res" class="px-5 py-2.5 text-right font-mono">--</td>
+                  <td id="tbl-rec" class="px-5 py-2.5 text-right font-mono">--</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-2.5 text-slate-600">Darcy Friction Factor (f)</td>
+                  <td id="tbl-fs" class="px-5 py-2.5 text-right font-mono">--</td>
+                  <td id="tbl-fc" class="px-5 py-2.5 text-right font-mono">--</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-2.5 text-slate-600">Heat Transfer Coefficient h (BTU/hr&middot;ft&sup2;&middot;&deg;F)</td>
+                  <td id="tbl-hi" class="px-5 py-2.5 text-right font-mono">--</td>
+                  <td id="tbl-ho" class="px-5 py-2.5 text-right font-mono">--</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-2.5 text-slate-600">Outlet Temperature (&deg;F)</td>
+                  <td id="tbl-tsout" class="px-5 py-2.5 text-right font-mono">--</td>
+                  <td id="tbl-tcout" class="px-5 py-2.5 text-right font-mono">--</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-2.5 text-slate-600">Frictional Pressure Drop &Delta;P (psi)</td>
+                  <td id="tbl-dps" class="px-5 py-2.5 text-right font-mono">--</td>
+                  <td id="tbl-dpc" class="px-5 py-2.5 text-right font-mono">--</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-5 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
+            Note: Annulus hydraulic diameter D<sub>h</sub> = 0.526 in is used for friction factor and pressure drop; equivalent diameter D<sub>e</sub> = 1.131 in is used for convective heat transfer.
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-slate-500 border-t border-slate-200 mt-6">
+    Double-Pipe Heat Exchanger Sizing Calculator &mdash; Counterflow LMTD, Dittus-Boelter Convection, and Darcy-Weisbach Hydraulics.
+  </footer>
+
+  <!-- Thermal-Hydraulic Solver & Chart Logic -->
+  <script>
+    // =========================================================================
+    // 1. Fixed Geometry: 3" Sch 40 Inner Pipe inside 4" Sch 40 Outer Pipe
+    // =========================================================================
+    const GEOM = {
+      D_i: 3.068 / 12.0,  // Inner pipe ID (ft)
+      D_o: 3.500 / 12.0,  // Inner pipe OD (ft)
+      D_ai: 4.026 / 12.0, // Outer pipe ID (ft)
+    };
+    GEOM.D_h = GEOM.D_ai - GEOM.D_o;                               // Annulus hydraulic diameter (ft)
+    GEOM.D_e = (GEOM.D_ai ** 2 - GEOM.D_o ** 2) / GEOM.D_o;        // Annulus equivalent diameter (ft)
+    GEOM.A_i = (Math.PI * GEOM.D_i ** 2) / 4.0;                    // Inner pipe flow area (ft^2)
+    GEOM.A_a = (Math.PI * (GEOM.D_ai ** 2 - GEOM.D_o ** 2)) / 4.0; // Annulus flow area (ft^2)
+
+    // =========================================================================
+    // 2. Fluid Properties
+    // =========================================================================
+    const STEAM = {
+      rho: 0.0328, // lbm/ft^3
+      cp: 0.47,    // BTU/(lbm*F)
+      mu: 0.033,   // lbm/(ft*hr)
+      k: 0.016,    // BTU/(hr*ft*F)
+      Pr: 0.97,
+    };
+
+    const COOLANTS = {
+      water: {
+        name: 'Water',
+        rho: 62.2,
+        cp: 1.00,
+        mu: 1.85,
+        k: 0.355,
+        Pr: 5.2,
+      },
+      glycol: {
+        name: 'Ethylene Glycol (50%)',
+        rho: 66.5,
+        cp: 0.81,
+        mu: 7.50,
+        k: 0.230,
+        Pr: 26.4,
+      },
+    };
+
+    // =========================================================================
+    // 3. Governing Physics Functions
+    // =========================================================================
+
+    /**
+     * Darcy friction factor:
+     * - Laminar (Re < 2300): f = 64 / Re
+     * - Turbulent (Re >= 2300): Swamee-Jain explicit equation
+     */
+    function darcyFrictionFactor(Re, D_ft, eps_ft) {
+      if (Re <= 0) return 0;
+      if (Re < 2300) {
+        return 64.0 / Re;
+      }
+      const term = (eps_ft / (3.7 * D_ft)) + (5.74 / Math.pow(Re, 0.9));
+      return 0.25 / Math.pow(Math.log10(term), 2);
+    }
+
+    function flowRegimeLabel(Re) {
+      return Re < 2300 ? 'Laminar' : 'Turbulent';
+    }
+
+    /**
+     * Solve counterflow double-pipe heat exchanger for given inputs.
+     */
+    function solveHX({ m_s, m_c, T_s_in, T_s_out, T_c_in, eps, R_f, coolantKey }) {
+      const cool = COOLANTS[coolantKey];
+
+      if (isNaN(T_s_in) || isNaN(T_s_out) || isNaN(T_c_in)) {
+        return { error: 'Please enter valid numeric temperatures.' };
+      }
+      if (T_s_in <= T_s_out) {
+        return { error: 'Steam Inlet Temp must be higher than Steam Target Outlet Temp.' };
+      }
+
+      // Energy balance
+      const Q = m_s * STEAM.cp * (T_s_in - T_s_out);
+      const T_c_out = T_c_in + Q / (m_c * cool.cp);
+
+      // Counterflow LMTD
+      const dt1 = T_s_in - T_c_out;
+      const dt2 = T_s_out - T_c_in;
+      if (dt1 <= 0 || dt2 <= 0) {
+        return {
+          error: `Temperature cross detected (ΔT₁ = ${dt1.toFixed(1)}°F, ΔT₂ = ${dt2.toFixed(1)}°F). Coolant flow rate is too low or coolant inlet temperature is too high.`,
+        };
+      }
+      const lmtd = Math.abs(dt1 - dt2) < 1e-6 ? dt1 : (dt1 - dt2) / Math.log(dt1 / dt2);
+
+      // Bulk velocities (ft/s)
+      const V_s = (m_s / 3600.0) / (STEAM.rho * GEOM.A_i);
+      const V_c = (m_c / 3600.0) / (cool.rho * GEOM.A_a);
+
+      // Reynolds numbers
+      const Re_s = (STEAM.rho * (V_s * 3600.0) * GEOM.D_i) / STEAM.mu;
+      const Re_c_heat = (cool.rho * (V_c * 3600.0) * GEOM.D_e) / cool.mu;
+      const Re_c_hyd = (cool.rho * (V_c * 3600.0) * GEOM.D_h) / cool.mu;
+
+      // Dittus-Boelter convection (n = 0.3 cooling steam, n = 0.4 heating coolant)
+      const Nu_s = 0.023 * Math.pow(Re_s, 0.8) * Math.pow(STEAM.Pr, 0.3);
+      const Nu_c = 0.023 * Math.pow(Re_c_heat, 0.8) * Math.pow(cool.Pr, 0.4);
+      const h_i = (Nu_s * STEAM.k) / GEOM.D_i;
+      const h_o = (Nu_c * cool.k) / GEOM.D_e;
+
+      // Thermal resistances & required length
+      const r_gas = (GEOM.D_o / GEOM.D_i) / h_i;
+      const r_liq = 1.0 / h_o;
+      const r_foul = R_f;
+      const r_tot = r_gas + r_liq + r_foul;
+      const U_o = 1.0 / r_tot;
+      const L = Q / (U_o * Math.PI * GEOM.D_o * lmtd);
+
+      // Darcy friction factors & Darcy-Weisbach pressure drops (psi)
+      const f_s = darcyFrictionFactor(Re_s, GEOM.D_i, eps);
+      const f_c = darcyFrictionFactor(Re_c_hyd, GEOM.D_h, eps);
+
+      const dP_s = (f_s * (L / GEOM.D_i) * ((STEAM.rho * V_s * V_s) / (2.0 * 32.174))) / 144.0;
+      const dP_c = (f_c * (L / GEOM.D_h) * ((cool.rho * V_c * V_c) / (2.0 * 32.174))) / 144.0;
+
+      return {
+        error: null,
+        Q,
+        T_s_out,
+        T_c_out,
+        lmtd,
+        V_s,
+        V_c,
+        Re_s,
+        Re_c_hyd,
+        Re_c_heat,
+        f_s,
+        f_c,
+        h_i,
+        h_o,
+        U_o,
+        L,
+        dP_s,
+        dP_c,
+        pctGas: (r_gas / r_tot) * 100.0,
+        pctLiq: (r_liq / r_tot) * 100.0,
+        pctFoul: (r_foul / r_tot) * 100.0,
+      };
+    }
+
+    // =========================================================================
+    // 4. DOM Elements & Chart.js Setup
+    // =========================================================================
+    const el = {
+      coolant: document.getElementById('coolant-select'),
+      mSteam: document.getElementById('m-steam'),
+      mCoolant: document.getElementById('m-coolant'),
+      tSteamIn: document.getElementById('t-steam-in'),
+      tSteamOut: document.getElementById('t-steam-out'),
+      tCoolIn: document.getElementById('t-cool-in'),
+      fouling: document.getElementById('fouling'),
+      roughness: document.getElementById('roughness'),
+      valMSteam: document.getElementById('val-m-steam'),
+      valMCoolant: document.getElementById('val-m-coolant'),
+      valFouling: document.getElementById('val-fouling'),
+      btnReset: document.getElementById('btn-reset'),
+      alertBanner: document.getElementById('alert-banner'),
+      alertMessage: document.getElementById('alert-message'),
+      kpiLength: document.getElementById('kpi-length'),
+      kpiVelocity: document.getElementById('kpi-velocity'),
+      kpiVelStatus: document.getElementById('kpi-vel-status'),
+      kpiDpSteam: document.getElementById('kpi-dp-steam'),
+      kpiDpCoolant: document.getElementById('kpi-dp-coolant'),
+      kpiGasPct: document.getElementById('kpi-gas-pct'),
+      barGas: document.getElementById('bar-gas'),
+      barLiq: document.getElementById('bar-liq'),
+      barFoul: document.getElementById('bar-foul'),
+      legGas: document.getElementById('leg-gas'),
+      legLiq: document.getElementById('leg-liq'),
+      legFoul: document.getElementById('leg-foul'),
+      legFoulWrap: document.getElementById('leg-foul-wrap'),
+      diagQ: document.getElementById('diag-q'),
+      diagUo: document.getElementById('diag-uo'),
+      diagLmtd: document.getElementById('diag-lmtd'),
+      tblVs: document.getElementById('tbl-vs'),
+      tblVc: document.getElementById('tbl-vc'),
+      tblRes: document.getElementById('tbl-res'),
+      tblRec: document.getElementById('tbl-rec'),
+      tblFs: document.getElementById('tbl-fs'),
+      tblFc: document.getElementById('tbl-fc'),
+      tblHi: document.getElementById('tbl-hi'),
+      tblHo: document.getElementById('tbl-ho'),
+      tblTsout: document.getElementById('tbl-tsout'),
+      tblTcout: document.getElementById('tbl-tcout'),
+      tblDps: document.getElementById('tbl-dps'),
+      tblDpc: document.getElementById('tbl-dpc'),
+    };
+
+    const flowGrid = [];
+    for (let f = 2000; f <= 12000; f += 250) {
+      flowGrid.push(f);
+    }
+
+    const ctx = document.getElementById('hxChart').getContext('2d');
+    const hxChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        datasets: [
+          {
+            label: 'Water',
+            data: [],
+            borderColor: '#1e40af', // Muted engineering navy
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.2,
+          },
+          {
+            label: 'Ethylene Glycol (50%)',
+            data: [],
+            borderColor: '#b45309', // Muted amber
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [6, 4],
+            pointRadius: 0,
+            tension: 0.2,
+          },
+          {
+            label: 'Current Operating Point',
+            data: [],
+            borderColor: '#0f172a',
+            backgroundColor: '#0f172a',
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            showLine: false,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'nearest', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'end',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 8,
+              color: '#334155',
+              font: { size: 12 },
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) =>
+                `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} ft @ ${ctx.parsed.x.toLocaleString()} lbm/hr`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            min: 2000,
+            max: 12000,
+            title: {
+              display: true,
+              text: 'Coolant Mass Flow Rate (lbm/hr)',
+              color: '#334155',
+              font: { size: 12, weight: '600' },
+            },
+            ticks: {
+              color: '#64748b',
+              callback: (v) => v.toLocaleString(),
+            },
+            grid: { color: '#e2e8f0' },
+          },
+          y: {
+            title: {
+              display: true,
+              text: 'Required Pipe Length (ft)',
+              color: '#334155',
+              font: { size: 12, weight: '600' },
+            },
+            ticks: { color: '#64748b' },
+            grid: { color: '#e2e8f0' },
+          },
+        },
+      },
+    });
+
+    // =========================================================================
+    // 5. Update UI
+    // =========================================================================
+    function updateCalculator() {
+      const inputs = {
+        coolantKey: el.coolant.value,
+        m_s: parseFloat(el.mSteam.value),
+        m_c: parseFloat(el.mCoolant.value),
+        T_s_in: parseFloat(el.tSteamIn.value),
+        T_s_out: parseFloat(el.tSteamOut.value),
+        T_c_in: parseFloat(el.tCoolIn.value),
+        R_f: parseFloat(el.fouling.value),
+        eps: Math.max(0, parseFloat(el.roughness.value) || 0),
+      };
+
+      el.valMSteam.textContent = inputs.m_s.toLocaleString();
+      el.valMCoolant.textContent = inputs.m_c.toLocaleString();
+      el.valFouling.textContent = inputs.R_f.toFixed(4);
+
+      const res = solveHX(inputs);
+
+      if (res.error) {
+        el.alertBanner.classList.remove('hidden');
+        el.alertMessage.textContent = res.error;
+        el.kpiLength.textContent = '--';
+        el.kpiVelocity.textContent = '--';
+        el.kpiDpSteam.textContent = '--';
+        el.kpiDpCoolant.textContent = '--';
+        el.kpiGasPct.textContent = '--';
+      } else {
+        el.alertBanner.classList.add('hidden');
+
+        // Key Results
+        el.kpiLength.textContent = res.L.toFixed(1);
+        el.kpiVelocity.textContent = res.V_s.toFixed(1);
+
+        if (res.V_s > 200) {
+          el.kpiVelStatus.textContent = 'Exceeds 200 ft/s erosion limit';
+          el.kpiVelStatus.className = 'mt-2 text-xs font-medium text-red-700';
+        } else {
+          el.kpiVelStatus.textContent = 'Within 200 ft/s limit';
+          el.kpiVelStatus.className = 'mt-2 text-xs font-medium text-emerald-700';
+        }
+
+        el.kpiDpSteam.textContent = res.dP_s.toFixed(3);
+        el.kpiDpCoolant.textContent = res.dP_c.toFixed(3);
+        el.kpiGasPct.textContent = res.pctGas.toFixed(1);
+
+        // Thermal Resistance Breakdown
+        el.barGas.style.width = `${res.pctGas.toFixed(2)}%`;
+        el.barLiq.style.width = `${res.pctLiq.toFixed(2)}%`;
+        el.barFoul.style.width = `${res.pctFoul.toFixed(2)}%`;
+        el.legGas.textContent = `${res.pctGas.toFixed(1)}%`;
+        el.legLiq.textContent = `${res.pctLiq.toFixed(1)}%`;
+        el.legFoul.textContent = `${res.pctFoul.toFixed(1)}%`;
+        el.legFoulWrap.style.display = res.pctFoul > 0 ? 'flex' : 'none';
+
+        // Engineering Diagnostics Table
+        el.diagQ.textContent = Math.round(res.Q).toLocaleString();
+        el.diagUo.textContent = res.U_o.toFixed(2);
+        el.diagLmtd.textContent = res.lmtd.toFixed(1);
+
+        el.tblVs.textContent = res.V_s.toFixed(1);
+        el.tblVc.textContent = res.V_c.toFixed(2);
+        el.tblRes.textContent = `${Math.round(res.Re_s).toLocaleString()} (${flowRegimeLabel(res.Re_s)})`;
+        el.tblRec.textContent = `${Math.round(res.Re_c_hyd).toLocaleString()} (${flowRegimeLabel(res.Re_c_hyd)})`;
+        el.tblFs.textContent = res.f_s.toFixed(4);
+        el.tblFc.textContent = res.f_c.toFixed(4);
+        el.tblHi.textContent = res.h_i.toFixed(2);
+        el.tblHo.textContent = res.h_o.toFixed(1);
+        el.tblTsout.textContent = res.T_s_out.toFixed(1);
+        el.tblTcout.textContent = res.T_c_out.toFixed(1);
+        el.tblDps.textContent = res.dP_s.toFixed(4);
+        el.tblDpc.textContent = res.dP_c.toFixed(4);
+      }
+
+      // Update Chart
+      const waterPts = [];
+      const glycolPts = [];
+      for (const f of flowGrid) {
+        const w = solveHX({ ...inputs, m_c: f, coolantKey: 'water' });
+        if (!w.error) waterPts.push({ x: f, y: w.L });
+
+        const g = solveHX({ ...inputs, m_c: f, coolantKey: 'glycol' });
+        if (!g.error) glycolPts.push({ x: f, y: g.L });
+      }
+
+      hxChart.data.datasets[0].data = waterPts;
+      hxChart.data.datasets[1].data = glycolPts;
+      hxChart.data.datasets[2].data = !res.error ? [{ x: inputs.m_c, y: res.L }] : [];
+      hxChart.update('none');
+    }
+
+    // Event listeners
+    [el.coolant, el.mSteam, el.mCoolant, el.tSteamIn, el.tSteamOut, el.tCoolIn, el.fouling, el.roughness]
+      .forEach((node) => node.addEventListener('input', updateCalculator));
+
+    el.btnReset.addEventListener('click', () => {
+      el.coolant.value = 'water';
+      el.mSteam.value = '1100';
+      el.mCoolant.value = '6000';
+      el.tSteamIn.value = '350.0';
+      el.tSteamOut.value = '215.0';
+      el.tCoolIn.value = '70.0';
+      el.fouling.value = '0';
+      el.roughness.value = '0.00015';
+      updateCalculator();
+    });
+
+    // Initial calculation
+    updateCalculator();
+  </script>
+</body>
+</html>
