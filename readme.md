@@ -2,10 +2,8 @@
 
 A modular, parametric Python tool for sizing and analyzing industrial double-pipe heat exchangers. Developed to extend a steady-state Excel course model into a standalone engineering design script, this project evaluates the thermal and hydraulic performance of a furnace exhaust cooler for safe carbon monoxide (CO) monitoring in a steel annealing facility.
 
-## Visual Summary
-<img width="2383" height="742" alt="steam_exchanger_design" src="https://github.com/user-attachments/assets/5c567d9e-9c9a-4027-af3a-30f33b99aaf6" />
-
-*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop (*$\Delta P$*).*
+## Interactive HX Calculator 
+https://mattheosmitropetros.github.io/steam-heat-exchanger-model/
 
 ## Problem Statement & Design Constraints
 
@@ -41,6 +39,10 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 2. **Coolant Selection - Water vs. Ethylene Glycol:** Water hits the $215^\circ\text{F}$ target with a shorter length design ($\sim 26\text{ ft}$ vs. $31\text{ ft}$), requires $\sim 3\times$ less coolant flow at $30\text{ ft}$, and cuts coolant pressure drop by $36\%$.
 
 3. **Identifying the Thermal Bottleneck:** Because gas-phase steam has a much lower convection coefficient ($h_p = 19.1\text{ BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$) than either liquid coolant, the inner steam side accounts for 95% of total thermal resistance with water.
+
+## Visual Summary
+<img width="2383" height="742" alt="steam_exchanger_design" src="https://github.com/user-attachments/assets/5c567d9e-9c9a-4027-af3a-30f33b99aaf6" />
+*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop (*$\Delta P$*).*
 
 ## Methodology & Governing Equations
 
