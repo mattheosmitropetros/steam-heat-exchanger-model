@@ -51,6 +51,8 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 * **Heat Duty & Flow Arrangements:** Closed-form analytical solutions for both **Counterflow** and **Parallel Flow** outlet temperatures ($T_2, t_2$) and heat duty $`q = \dot{m}_w C_{pw} (T_1 - T_2) = \dot{m}_c C_{pc} (t_2 - t_1)`$
   
 * **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \dfrac{L}{D} \cdot \dfrac{\rho V^2}{2 g_c \cdot 144}$, using the Swamee-Jain friction factor for turbulent flow and $64/Re$ for laminar flow ($D_h$ for annulus friction, $D_e$ for annulus heat transfer)
+* - **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \frac{L}{D} \cdot \frac{\rho V^2}{2}$ (converted to psi), using Swamee-Jain for turbulent flow and $64/Re$ for laminar flow.
+  - *Annulus geometry:* Uses hydraulic diameter ($D_h$) for friction losses and equivalent diameter ($D_e$) for heat transfer.
 
 ## Model Assumptions
 
