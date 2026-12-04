@@ -53,6 +53,33 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 * **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \frac{L}{D} \cdot \frac{\rho V^2}{2}$ (converted to psi), switching between $f = 64/Re$ for laminar flow ($Re < 2{,}300$) and the Swamee-Jain correlation for transitional/turbulent flow ($Re \ge 2{,}300$).
   - *Annulus geometry:* Uses hydraulic diameter ($D_h$) for friction losses and equivalent diameter ($D_e$) for heat transfer.
 
+## Nomenclature
+
+| Symbol | Description | Units |
+| :--- | :--- | :--- |
+| $A$ | Heat transfer surface area | $\text{ft}^2$ |
+| $c_p$ | Specific heat capacity | $\text{BTU}/(\text{lbm}\cdot^\circ\text{F})$ |
+| $D_i, D_o$ | Inner and outer diameter of the inner pipe | $\text{ft}$ |
+| $D_h$ | Annulus hydraulic diameter ($D_{a,i} - D_o$), used for pressure drop | $\text{ft}$ |
+| $D_e$ | Annulus equivalent diameter ($(D_{a,i}^2 - D_o^2)/D_o$), used for heat transfer | $\text{ft}$ |
+| $f$ | Darcy friction factor | dimensionless |
+| $h_i, h_o$ | Convective heat transfer coefficient (inner pipe / annulus) | $\text{BTU}/(\text{hr}\cdot\text{ft}^2\cdot^\circ\text{F})$ |
+| $k$ | Thermal conductivity | $\text{BTU}/(\text{hr}\cdot\text{ft}\cdot^\circ\text{F})$ |
+| $L$ | Required heat exchanger length | $\text{ft}$ |
+| $\dot{m}$ | Mass flow rate | $\text{lbm}/\text{hr}$ |
+| $\text{Nu}$ | Nusselt number ($hD/k$) | dimensionless |
+| $\Delta P$ | Frictional pressure drop | $\text{psi}$ |
+| $\text{Pr}$ | Prandtl number ($c_p\mu/k$) | dimensionless |
+| $Q$ | Heat transfer duty | $\text{BTU}/\text{hr}$ |
+| $\text{Re}$ | Reynolds number ($\rho V D / \mu$) | dimensionless |
+| $R_f$ | Fouling thermal resistance factor | $(\text{hr}\cdot\text{ft}^2\cdot^\circ\text{F})/\text{BTU}$ |
+| $\Delta T_{\text{lm}}$ | Log Mean Temperature Difference (LMTD) | $^\circ\text{F}$ |
+| $U_o$ | Overall heat transfer coefficient (based on $D_o$) | $\text{BTU}/(\text{hr}\cdot\text{ft}^2\cdot^\circ\text{F})$ |
+| $V$ | Bulk fluid velocity | $\text{ft}/\text{s}$ |
+| $\varepsilon$ | Absolute pipe wall roughness | $\text{ft}$ |
+| $\mu$ | Dynamic viscosity | $\text{lbm}/(\text{ft}\cdot\text{hr})$ |
+| $\rho$ | Fluid density | $\text{lbm}/\text{ft}^3$ |
+
 ## Model Assumptions
 
 * Steady-state operation
