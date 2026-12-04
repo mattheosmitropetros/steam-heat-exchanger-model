@@ -55,152 +55,34 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
   
 * **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \frac{L}{D} \cdot \frac{\rho V^2}{2}$ (converted to psi), switching between $f = 64/Re$ for laminar flow ($Re < 2{,}300$) and the Swamee-Jain correlation for transitional/turbulent flow ($Re \ge 2{,}300$).
   - *Annulus geometry:* Uses hydraulic diameter ($D_h$) for friction losses and equivalent diameter ($D_e$) for heat transfer.
-
-  Nomenclature
-
-Symbol
-
-Parameter Description
-
-Units
-
-$C_{pw}, C_{pc}$
-
-Specific heat capacity of hot fluid (steam) and cold fluid (coolant)
-
-$\text{BTU/(lbm}\cdot^\circ\text{R)}$
-
-$D$
-
-Characteristic flow diameter (inner pipe ID or annulus $D_h$)
-
-$\text{ft}$
-
-$D_e$
-
-Annulus equivalent diameter for convective heat transfer
-
-$\text{ft}$
-
-$D_h$
-
-Annulus hydraulic diameter for friction factor and pressure drop
-
-$\text{ft}$
-
-$f$
-
-Darcy friction factor
-
-dimensionless
-
-$g_c$
-
-Gravitational conversion constant ($32.174$)
-
-$\text{lbm}\cdot\text{ft/(lbf}\cdot\text{s}^2\text{)}$
-
-$h_p, h_a$
-
-Convective heat transfer coefficient for inner pipe ($p$) and outer annulus ($a$)
-
-$\text{BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$
-
-$L$
-
-Heat exchanger length
-
-$\text{ft}$
-
-$\dot{m}, \dot{m}_w, \dot{m}_c$
-
-Mass flow rate (general, hot steam stream $w$, and cold coolant stream $c$)
-
-$\text{lbm/hr}$
-
-$n$
-
-Dittus-Boelter Prandtl exponent ($0.3$ cooling, $0.4$ heating)
-
-dimensionless
-
-$Nu$
-
-Nusselt number
-
-dimensionless
-
-$Pr$
-
-Prandtl number
-
-dimensionless
-
-$q$
-
-Heat transfer rate (heat duty)
-
-$\text{BTU/hr}$ (or $\text{kBTU/hr}$)
-
-$Re$
-
-Reynolds number
-
-dimensionless
-
-$T_1, T_2$
-
-Hot fluid (steam) inlet and outlet temperatures
-
-$^\circ\text{F}$
-
-$t_1, t_2$
-
-Cold fluid (coolant) inlet and outlet temperatures
-
-$^\circ\text{F}$
-
-$U_o$
-
-Overall heat transfer coefficient
-
-$\text{BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$
-
-$V$
-
-Bulk fluid velocity
-
-$\text{ft/s}$
-
-$\dot{V}$
-
-Volumetric flow rate
-
-$\text{ft}^3/\text{s}$
-
-$\dot{W}_p$
-
-Ideal hydraulic pumping power
-
-$\text{W}$
-
-$\Delta P$
-
-Frictional pressure drop
-
-$\text{psi}$
-
-$\epsilon$
-
-Internal pipe wall surface roughness
-
-$\text{ft}$
-
-$\rho$
-
-Fluid density
-
-$\text{lbm/ft}^3$
+  
+## Nomenclature
+
+| Symbol | Parameter Description | Units |
+| :--- | :--- | :--- |
+| $C_{pw}, C_{pc}$ | Specific heat capacity of hot fluid (steam) and cold fluid (coolant) | $\text{BTU/(lbm}\cdot^\circ\text{R)}$ |
+| $D$ | Characteristic flow diameter (inner pipe ID or annulus $D_h$) | $\text{ft}$ |
+| $D_e$ | Annulus equivalent diameter for convective heat transfer | $\text{ft}$ |
+| $D_h$ | Annulus hydraulic diameter for friction factor and pressure drop | $\text{ft}$ |
+| $f$ | Darcy friction factor | dimensionless |
+| $g_c$ | Gravitational conversion constant ($32.174$) | $\text{lbm}\cdot\text{ft/(lbf}\cdot\text{s}^2\text{)}$ |
+| $h_p, h_a$ | Convective heat transfer coefficient for inner pipe ($p$) and outer annulus ($a$) | $\text{BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$ |
+| $L$ | Heat exchanger length | $\text{ft}$ |
+| $\dot{m}, \dot{m}_w, \dot{m}_c$ | Mass flow rate (general, hot steam stream $w$, and cold coolant stream $c$) | $\text{lbm/hr}$ |
+| $n$ | Dittus-Boelter Prandtl exponent ($0.3$ cooling, $0.4$ heating) | dimensionless |
+| $Nu$ | Nusselt number | dimensionless |
+| $Pr$ | Prandtl number | dimensionless |
+| $q$ | Heat transfer rate (heat duty) | $\text{BTU/hr}$ (or $\text{kBTU/hr}$) |
+| $Re$ | Reynolds number | dimensionless |
+| $T_1, T_2$ | Hot fluid (steam) inlet and outlet temperatures | $^\circ\text{F}$ |
+| $t_1, t_2$ | Cold fluid (coolant) inlet and outlet temperatures | $^\circ\text{F}$ |
+| $U_o$ | Overall heat transfer coefficient | $\text{BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$ |
+| $\dot{V}$ | Volumetric flow rate | $\text{ft}^3/\text{s}$ |
+| $\dot{W}_p$ | Ideal hydraulic pumping power | $\text{W}$ |
+| $\Delta P$ | Frictional pressure drop | $\text{psi}$ |
+| $\epsilon$ | Internal pipe wall surface roughness | $\text{ft}$ |
+| $\rho$ | Fluid density | $\text{lbm/ft}^3$ |
+ 
 ## Model Assumptions
 
 * Steady-state operation
