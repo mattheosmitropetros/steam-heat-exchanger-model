@@ -105,16 +105,6 @@ def run_steam_cooler_model(
     hp = hi * tubing.id_pipe / tubing.od_pipe
     ha = nu_a * coolant.thermal_conductivity / (dh if annulus_regime == "Laminar" else de)
 
-    def get_steam_status(t_out_f, target_max_f=215.0, t_sat_f=212.0):
-    """Single-phase steam saturation guard (~1 atm) and thermal target check."""
-    if t_out_f < t_sat_f:
-        return "OUT OF RANGE (Condensation)"
-    if t_out_f <= target_max_f:
-        return "Thermal Target Met"
-    return "Above Target"
-
-
-def print_results(results: dict) -> None:
     
     # Overall Heat Transfer Coefficient (BTU/(hr·ft²·°R))
     uo = 1.0 / (1.0 / hp + 1.0 / ha)
@@ -186,7 +176,13 @@ def print_results(results: dict) -> None:
         "lengths": length_results,
     }
 
-
+def get_steam_status(t_out_f, target_max_f=215.0, t_sat_f=212.0):
+    """Single-phase steam saturation guard (~1 atm) and thermal target check."""
+    if t_out_f < t_sat_f:
+        return "OUT OF RANGE (Condensation)"
+    if t_out_f <= target_max_f:
+        return "Thermal Target Met"
+    return "Above Target"
 def print_results(results: dict) -> None:
     """Print formatted results table with PASS/FAIL check against T2 <= 215°F."""
     print(f"=== {results['steam_name']} cooled by {results['coolant_name']} ({results['tubing']}) ===")
