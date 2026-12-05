@@ -103,8 +103,16 @@ def run_steam_cooler_model(
     # Convection Coefficients (BTU/(hr·ft²·°R))
     hi = nu_p * hot_steam.thermal_conductivity / tubing.id_pipe
     hp = hi * tubing.id_pipe / tubing.od_pipe
-    ha = nu_a * coolant.thermal_conductivity / de
+    ha = nu_a * coolant.thermal_conductivity / (dh if annulus_regime == "Laminar" else de)
 
+    def get_steam_status(t_out_f, target_max_f=215.0, t_sat_f=212.0):
+        """Single-phase steam saturation guard (~1 atm) and thermal target check."""
+        if t_out_f < t_sat_f:
+            return "OUT OF RANGE (Condensation)"
+        if t_out_f <= target_max_f:
+            return "Thermal Target Met"
+        return "Above Target"
+    
     # Overall Heat Transfer Coefficient (BTU/(hr·ft²·°R))
     uo = 1.0 / (1.0 / hp + 1.0 / ha)
 
@@ -191,9 +199,9 @@ def print_results(results: dict) -> None:
     print("-" * len(header))
     for row in results["lengths"]:
         cf = row["counterflow"]
-        status = "PASS" if row["meets_target_cf"] else "FAIL"
+        status = get_steam_status(cf["T2_hot_F"])
         print(
-            f"{row['length_ft']:6.1f} | {cf['T2_hot_F']:10.2f} | {status:>8} | {cf['t2_cold_F']:10.2f} | "
+            f"{row['length_ft']:6.1f} | {cf['T2_hot_F']:10.2f} | {status:>27} | {cf['t2_cold_F']:10.2f} | "
             f"{cf['q_BTU_hr'] / 1000.0:14.2f} | {row['dP_steam_psi']:14.4f} | {row['dP_coolant_psi']:13.4f}"
         )
     print()
