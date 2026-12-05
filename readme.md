@@ -6,9 +6,14 @@ Thermal-hydraulic model and browser calculator for sizing a counterflow double-p
 
 - `steam_heat_exchanger_design.py`: Runs the thermal and pressure-drop calculations for water and ethylene glycol across multiple pipe lengths, prints the results table, and outputs a 3-panel plot (`steam_exchanger_design.png`).
 - `index.html`: Interactive browser calculator using the same fluid properties, correlations, and $212^\circ\text{F}$ saturation check as the Python script.
-**Live Tool:** [Launch the Heat Exchanger Calculator](https://mattheosmitropetros.github.io/steam-heat-exchanger-model/)
+[Launch the Heat Exchanger Calculator](https://mattheosmitropetros.github.io/steam-heat-exchanger-model/)
 
-[![Furnace Exhaust Cooler Design Plots](steam_exchanger_design.png)]
+## Matlibplot
+![Furnace Exhaust Cooler Design Plots](steam_exchanger_design.png)
+
+## HX Calculator
+![Interactive Heat Exchanger Calculator](HXCalculator.png)
+
 ## Pipe Geometry
 
 Standard Schedule 40 carbon steel ($\epsilon = 1.5 \times 10^{-4}\text{ ft}$):
