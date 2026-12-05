@@ -89,9 +89,16 @@ def run_steam_cooler_model(
     f_p = darcy_friction_factor(re_p, tubing.id_pipe, tubing.roughness_ft)
     f_a = darcy_friction_factor(re_a_fric, dh, tubing.roughness_ft)
 
+    NU_LAMINAR_ANNULUS = 5.50
     # Nusselt Numbers (Dittus-Boelter: n=0.3 cooling steam, n=0.4 heating coolant)
     nu_p = 0.023 * (re_p ** 0.8) * (hot_steam.prandtl_number ** 0.3)
-    nu_a = 0.023 * (re_a_heat ** 0.8) * (coolant.prandtl_number ** 0.4)
+
+    if re_a_hyd < 2300:  # make sure re_a_hyd matches your variable name above
+        nu_a = NU_LAMINAR_ANNULUS
+        annulus_regime = "Laminar"
+    else:
+        nu_a = 0.023 * (re_a_heat ** 0.8) * (coolant.prandtl_number ** 0.4)
+        annulus_regime = "Transitional" if re_a_heat < 10000 else "Turbulent"
 
     # Convection Coefficients (BTU/(hr·ft²·°R))
     hi = nu_p * hot_steam.thermal_conductivity / tubing.id_pipe
