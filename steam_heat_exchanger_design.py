@@ -93,7 +93,7 @@ def run_steam_cooler_model(
     # Nusselt Numbers (Dittus-Boelter: n=0.3 cooling steam, n=0.4 heating coolant)
     nu_p = 0.023 * (re_p ** 0.8) * (hot_steam.prandtl_number ** 0.3)
 
-    if re_a_hyd < 2300:  # make sure re_a_hyd matches your variable name above
+    if re_a_fric < 2300:  # make sure re_a_hyd matches your variable name above
         nu_a = NU_LAMINAR_ANNULUS
         annulus_regime = "Laminar"
     else:
