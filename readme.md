@@ -26,7 +26,7 @@ Standard Schedule 40 carbon steel ($\epsilon = 1.5 \times 10^{-4}\text{ ft}$):
 
 $1{,}100\text{ lbm/hr}$ steam at $380^\circ\text{F}$ | $6{,}000\text{ lbm/hr}$ coolant at $80^\circ\text{F}$ | Clean pipe ($R_f = 0$)
 
-| Coolant | Annulus $Re_{D_h}$ | $h_p$   ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | $h_a$   ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | $U_o$    ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | Result |
+| Coolant | Annulus $Re_{D_h}$ | $h_p$      ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | $h_a$   ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | $U_o$    ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | Result |
 | --- | --- | --- | --- | --- | --- |
 | Water | $7{,}386$ (Turbulent) | $19.12$ | $372.66$ | $18.19$ | Hits target around 25–26 ft ($219.83^\circ\text{F}$ at 24 ft; condenses by 30 ft) |
 | Ethylene Glycol | $976$ (Laminar) | $19.12$ | $17.56$ | $9.15$ | Only reaches $249.37^\circ\text{F}$ at 36 ft (needs $> 36\text{ ft}$) |
