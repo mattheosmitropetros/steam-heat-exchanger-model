@@ -1,11 +1,12 @@
-# Double-Pipe Heat Exchanger Model
+# Double-Pipe Heat Exchanger Thermal-Hydraulic Model
 
 A modular, parametric Python tool for sizing and analyzing industrial double-pipe heat exchangers. Developed to extend a steady-state Excel course model into a standalone engineering design script, this project evaluates the thermal and hydraulic performance of a furnace exhaust cooler for safe carbon monoxide (CO) monitoring in a steel annealing facility.
 
-## Interactive HX Calculator 
-**[Launch the calculator](https://mattheosmitropetros.github.io/steam-heat-exchanger-model/)** - adjust flow rates, temperatures, and fouling factors in real time to compare Water vs. Ethylene Glycol performance.
+**Core Engineering Skills Demonstrated:** Heat Transfer & Fluid Mechanics • Thermal-Hydraulic Sizing • Parametric Tradeoff Analysis • Python & Matplotlib Automation • Process Safety Constraints
 
-![Interactive Heat Exchanger Calculator](HXCalculator.png)
+## Visual Summary
+
+*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop (*$\Delta P$*).*
 
 ## Problem Statement & Design Constraints
 
@@ -17,7 +18,7 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 * **Hydraulic Constraint:** Maintain low frictional pressure drop ($\Delta P < 1\text{ psi}$) to avoid choking exhaust flow or requiring oversized pumps
 
-* **Selected Hardware:** $3\text{"}$ inner pipe inside $4\text{"}$ outer pipe (Schedule 40 commercial steel, $\epsilon = 1.5 \times 10^{-4}\text{ ft}$)
+* **Selected Hardware:** $3\text{"}$ inner pipe inside $4\text{"}$ outer pipe (Schedule 40 commercial steel, $\epsilon = 1.5 \times 10^{-4}\text{ ft}$), ASME B36.10M
 
 * **Coolant Tradeoff:** Water vs. Ethylene Glycol in the annulus ($80^\circ\text{F}$ inlet, $6{,}000\text{ lbm/hr}$ baseline)
 
@@ -40,67 +41,36 @@ During steel coil annealing, natural gas furnaces emit hot exhaust gases that mu
 
 2. **Coolant Selection - Water vs. Ethylene Glycol:** Water hits the $215^\circ\text{F}$ target with a shorter length design ($\sim 26\text{ ft}$ vs. $31\text{ ft}$), requires $\sim 3\times$ less coolant flow at $30\text{ ft}$, and cuts coolant pressure drop by $36\%$.
 
-3. **Identifying the Thermal Bottleneck:** Because gas-phase steam has a much lower convection coefficient ($h_p = 19.1\text{ BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$) than either liquid coolant, the inner steam side accounts for 95% of total thermal resistance with water.
-
-## Visual Summary
-<img width="2383" height="742" alt="steam_exchanger_design" src="https://github.com/user-attachments/assets/5c567d9e-9c9a-4027-af3a-30f33b99aaf6" />
-Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop.
+3. **Identifying the Thermal Bottleneck:** Because gas-phase steam has a much lower convection coefficient ($h_p = 19.1\text{ BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$) than either liquid coolant, the inner steam side accounts for $\sim 95\%$ of total thermal resistance with water.
 
 ## Methodology & Governing Equations
 
-* **Convection (Dittus-Boelter):** $\text{Nu} = 0.023 \cdot \text{Re}^{0.8} \cdot \text{Pr}^{n}$ ($n = 0.3$ for cooling, $n = 0.4$ for heating)
+* **Convection (Dittus-Boelter):** $Nu = 0.023 \, Re^{0.8} Pr^n$ ($n = 0.3$ cooling, $n = 0.4$ heating)
 
 * **Overall Heat Transfer Coefficient:** $\dfrac{1}{U_o} = \dfrac{1}{h_p} + \dfrac{1}{h_a}$
 
-* **Heat Duty & Flow Arrangements:** Closed-form analytical solutions for both **Counterflow** and **Parallel Flow** outlet temperatures ($T_2, t_2$) and heat duty $`q = \dot{m}_w C_{pw} (T_1 - T_2) = \dot{m}_c C_{pc} (t_2 - t_1)`$
-  
-* **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \frac{L}{D} \cdot \frac{\rho V^2}{2}$ (converted to psi), switching between $f = 64/Re$ for laminar flow ($Re < 2{,}300$) and the Swamee-Jain correlation for transitional/turbulent flow ($Re \ge 2{,}300$).
-  - *Annulus geometry:* Uses hydraulic diameter ($D_h$) for friction losses and equivalent diameter ($D_e$) for heat transfer.
-  
-## Nomenclature
+* **Heat Duty & Flow Arrangements:** Closed-form analytical solutions for both **Counterflow** and **Parallel Flow** outlet temperatures ($T_2, t_2$) and heat duty $q = \dot{m}_w C_{pw} (T_1 - T_2) = \dot{m}_c C_{pc} (t_2 - t_1)$
 
-| Symbol | Parameter Description | Units |
-| :--- | :--- | :--- |
-| $C_{pw}, C_{pc}$ | Specific heat capacity of hot fluid (steam) and cold fluid (coolant) | $\text{BTU/(lbm}\cdot^\circ\text{R)}$ |
-| $D$ | Characteristic flow diameter (inner pipe ID or annulus $D_h$) | $\text{ft}$ |
-| $D_e$ | Annulus equivalent diameter for convective heat transfer | $\text{ft}$ |
-| $D_h$ | Annulus hydraulic diameter for friction factor and pressure drop | $\text{ft}$ |
-| $f$ | Darcy friction factor | dimensionless |
-| $g_c$ | Gravitational conversion constant ($32.174$) | $\text{lbm}\cdot\text{ft/(lbf}\cdot\text{s}^2\text{)}$ |
-| $h_p, h_a$ | Convective heat transfer coefficient for inner pipe ($p$) and outer annulus ($a$) | $\text{BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$ |
-| $L$ | Heat exchanger length | $\text{ft}$ |
-| $\dot{m}, \dot{m}_w, \dot{m}_c$ | Mass flow rate (general, hot steam stream $w$, and cold coolant stream $c$) | $\text{lbm/hr}$ |
-| $n$ | Dittus-Boelter Prandtl exponent ($0.3$ cooling, $0.4$ heating) | dimensionless |
-| $Nu$ | Nusselt number | dimensionless |
-| $Pr$ | Prandtl number | dimensionless |
-| $q$ | Heat transfer rate (heat duty) | $\text{BTU/hr}$ (or $\text{kBTU/hr}$) |
-| $Re$ | Reynolds number | dimensionless |
-| $T_1, T_2$ | Hot fluid (steam) inlet and outlet temperatures | $^\circ\text{F}$ |
-| $t_1, t_2$ | Cold fluid (coolant) inlet and outlet temperatures | $^\circ\text{F}$ |
-| $U_o$ | Overall heat transfer coefficient | $\text{BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$ |
-| $\dot{V}$ | Volumetric flow rate | $\text{ft}^3/\text{s}$ |
-| $\dot{W}_p$ | Ideal hydraulic pumping power | $\text{W}$ |
-| $\Delta P$ | Frictional pressure drop | $\text{psi}$ |
-| $\epsilon$ | Internal pipe wall surface roughness | $\text{ft}$ |
-| $\rho$ | Fluid density | $\text{lbm/ft}^3$ |
- 
+* **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \dfrac{L}{D} \cdot \dfrac{\rho V^2}{2 g_c \cdot 144}$, using the Swamee-Jain friction factor for turbulent flow and $64/Re$ for laminar flow ($D_h$ for annulus friction, $D_e$ for annulus heat transfer)
+
 ## Model Assumptions
+
+To keep the solver fast and transparent, the current model assumes:
 
 * Steady-state operation
 
 * Constant fluid properties evaluated at average bulk temperatures
 
-* Negligible fouling
+* Negligible fouling and pipe wall conduction resistance
 
 * Sensible heat transfer only (no phase change)
 
-* Outer shell is insulated/adiabatic
-
-## Source Code
+## Getting Started
 
 Install `matplotlib` and run the model script:
 
-
 ```
+pip install matplotlib
 python steam_heat_exchanger_design.py
+
 ```

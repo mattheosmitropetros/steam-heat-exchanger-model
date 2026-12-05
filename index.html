@@ -20,7 +20,7 @@
         Double-Pipe Heat Exchanger Sizing Calculator
       </h1>
       <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">
-        Sizes a counterflow double-pipe heat exchanger (3-inch Schedule 40 carbon steel inner pipe inside a 4-inch Schedule 40 outer pipe) for a steel annealing furnace exhaust cooler. The hot exhaust gas (modeled as steam) must be cooled to a safe target temperature (default 215&deg;F) to protect downstream carbon monoxide (CO) monitoring sensors. Adjust the operating conditions below to calculate the required pipe length, pumping power, pressure drops, and dominant thermal resistance.
+        Sizes a counterflow double-pipe heat exchanger (3-inch Schedule 40 carbon steel inner pipe inside a 4-inch Schedule 40 outer pipe) for a steel annealing furnace exhaust cooler. The hot exhaust gas (modeled as steam at ~1 atm) must be cooled to a safe target temperature (default 215&deg;F) to protect downstream carbon monoxide (CO) monitoring sensors while remaining above the 212&deg;F saturation limit.
       </p>
     </div>
   </header>
@@ -49,7 +49,7 @@
         <div class="border-l-2 border-slate-300 pl-3">
           <div class="font-semibold text-slate-900">Governing Physics</div>
           <p class="mt-1 text-xs leading-relaxed text-slate-600">
-            Dittus-Boelter convection (<span class="font-mono text-slate-800">n = 0.3</span> cooling steam, <span class="font-mono text-slate-800">n = 0.4</span> heating coolant), counterflow LMTD sizing, Darcy-Weisbach pressure drop via Swamee-Jain (<span class="font-mono text-slate-800">Re &ge; 2,300</span>) or <span class="font-mono text-slate-800">64/Re</span> (<span class="font-mono text-slate-800">Re &lt; 2,300</span>), and ideal hydraulic pumping power (<span class="font-mono text-slate-800">W&#775;<sub>p</sub> = V&#775;&Delta;P</span>).
+            Dittus-Boelter convection for turbulent flow (<span class="font-mono text-slate-800">Re &ge; 2,300</span>) and laminar annulus <span class="font-mono text-slate-800">Nu<sub>ii</sub> = 5.13</span> (<span class="font-mono text-slate-800">Re &lt; 2,300</span>), counterflow LMTD sizing, Darcy-Weisbach pressure drop via Swamee-Jain or <span class="font-mono text-slate-800">64/Re</span>, and ideal hydraulic pumping power (<span class="font-mono text-slate-800">W&#775;<sub>p</sub> = V&#775;&Delta;P</span>).
           </p>
         </div>
       </div>
@@ -81,7 +81,7 @@
             class="mt-1.5 w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-800 focus:outline-none"
           >
             <option value="water" selected>Water</option>
-            <option value="glycol">Ethylene Glycol (50%)</option>
+            <option value="glycol">Ethylene Glycol</option>
           </select>
           <p class="mt-1 text-xs text-slate-500">
             Liquid flowing in the outer annulus that absorbs heat from the steam.
@@ -157,7 +157,7 @@
                 id="t-steam-in"
                 type="number"
                 step="1"
-                value="350.0"
+                value="380.0"
                 class="mt-1 w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono text-slate-900 focus:border-blue-800 focus:outline-none"
               />
             </div>
@@ -175,7 +175,7 @@
             </div>
           </div>
           <p class="mt-1 text-xs text-slate-500">
-            Entering steam temperature and the required safe exit temperature (e.g., &le; 215&deg;F to protect downstream CO monitoring sensors).
+            Entering steam temperature and required exit temperature (212&deg;F&ndash;215&deg;F keeps pure steam single-phase at ~1 atm).
           </p>
         </div>
 
@@ -188,7 +188,7 @@
             id="t-cool-in"
             type="number"
             step="1"
-            value="70.0"
+            value="80.0"
             class="mt-1 w-full rounded border border-slate-300 px-2.5 py-1.5 text-sm font-mono text-slate-900 focus:border-blue-800 focus:outline-none"
           />
           <p class="mt-1 text-xs text-slate-500">
@@ -203,7 +203,7 @@
               Fouling Resistance R<sub>f</sub>
             </label>
             <span class="text-sm font-mono font-semibold text-slate-900">
-              <span id="val-fouling">0.0005</span>
+              <span id="val-fouling">0.0000</span>
             </span>
           </div>
           <div class="text-[11px] text-slate-400 font-mono">(hr&middot;ft&sup2;&middot;&deg;F)/BTU</div>
@@ -213,7 +213,7 @@
             min="0"
             max="0.0030"
             step="0.0001"
-            value="0.0005"
+            value="0"
             class="mt-2 w-full accent-slate-700 cursor-pointer"
           />
           <div class="flex justify-between text-[11px] font-mono text-slate-400">
@@ -222,7 +222,7 @@
             <span>0.0030</span>
           </div>
           <p class="mt-1 text-xs text-slate-500">
-            Extra insulating resistance from mineral scale or soot buildup over time (0 = clean pipe).
+            Extra insulating resistance from mineral scale or soot buildup over time (0 = clean pipe baseline).
           </p>
         </div>
 
@@ -248,13 +248,13 @@
       <!-- Right Column: Results, Breakdown, Chart, Diagnostics -->
       <section class="lg:col-span-8 space-y-6">
 
-        <!-- Thermodynamic Warning Banner -->
+        <!-- Thermodynamic / Phase-Change Warning Banner -->
         <div
           id="alert-banner"
           class="hidden border border-red-300 bg-red-50 rounded-md p-4 text-sm text-red-900"
           role="alert"
         >
-          <div class="font-semibold">Temperature Cross / Invalid Operating Condition</div>
+          <div id="alert-title" class="font-semibold">Temperature Cross / Invalid Operating Condition</div>
           <p id="alert-message" class="mt-1 text-xs text-red-800">
             Coolant flow rate is too low or inlet temperature is too high to achieve the target steam outlet temperature.
           </p>
@@ -272,7 +272,7 @@
               <span class="text-sm text-slate-500">ft</span>
             </div>
             <p class="mt-2 text-xs text-slate-500">
-              Pipe length to cool steam from <span id="kpi-len-tin" class="font-mono text-slate-700">350</span>&deg;F to <span id="kpi-len-tout" class="font-mono text-slate-700">215</span>&deg;F
+              Pipe length to cool steam from <span id="kpi-len-tin" class="font-mono text-slate-700">380</span>&deg;F to <span id="kpi-len-tout" class="font-mono text-slate-700">215</span>&deg;F
             </p>
           </div>
 
@@ -350,7 +350,7 @@
           </div>
 
           <p class="mt-3 text-xs text-slate-600 leading-relaxed">
-            Because steam is a gas with low thermal conductivity, the inner steam side typically accounts for ~95% of total heat transfer resistance.
+            With turbulent water, the inner steam film accounts for ~95% of total thermal resistance. When ethylene glycol drops into laminar flow, the coolant-side resistance rises to rival the gas film.
           </p>
         </div>
 
@@ -362,7 +362,7 @@
                 Required Pipe Length vs. Coolant Mass Flow Rate
               </h2>
               <p id="chart-subtitle" class="text-xs text-slate-500 mt-0.5">
-                Compares Water (solid) vs. Ethylene Glycol 50% (dashed) at the current operating conditions.
+                Compares Water (solid) vs. Ethylene Glycol (dashed) at the current operating conditions.
               </p>
             </div>
             <!-- Segmented Metric Toggle -->
@@ -389,7 +389,7 @@
           <p id="chart-power-note" class="hidden mt-3 text-xs text-slate-600 border-t border-slate-100 pt-2.5 leading-relaxed">
             <span class="font-semibold text-slate-800">Equation:</span>
             <span class="font-mono text-slate-800">W&#775;<sub>p</sub> = V&#775;&middot;&Delta;P = [(m&#775;/3600)/&rho;]&middot;(&Delta;P&middot;144)&middot;1.3558 [W]</span>.
-            Represents ideal fluid power at 100% pump efficiency to overcome straight-pipe annulus friction only (excluding bends, valves, and motor losses); ethylene glycol&apos;s higher viscosity drives a much steeper curve as flow increases.
+            Represents ideal fluid power at 100% pump efficiency to overcome straight-pipe annulus friction only (excluding bends, valves, and motor losses).
           </p>
         </div>
 
@@ -453,7 +453,7 @@
           </div>
           <div class="px-5 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 space-y-1">
             <div>
-              <strong>Annulus Geometry:</strong> Hydraulic diameter <span class="font-mono text-slate-700">D<sub>h</sub> = 0.526 in</span> is used for friction factor and pressure drop; equivalent diameter <span class="font-mono text-slate-700">D<sub>e</sub> = 1.131 in</span> is used for convective heat transfer.
+              <strong>Annulus Geometry:</strong> Hydraulic diameter <span class="font-mono text-slate-700">D<sub>h</sub> = 0.526 in</span> is used for friction factor, pressure drop, and laminar heat transfer (<span class="font-mono text-slate-700">Nu<sub>ii</sub> = 5.13</span>); equivalent diameter <span class="font-mono text-slate-700">D<sub>e</sub> = 1.131 in</span> is used for turbulent convective heat transfer.
             </div>
             <div>
               <strong>Ideal Pumping Power:</strong> <span class="font-mono text-slate-700">W&#775;<sub>p</sub> = V&#775;&middot;&Delta;P = [(m&#775;/3600)/&rho;]&middot;(&Delta;P&middot;144)&middot;1.3558 [W]</span> (100% pump efficiency, straight-pipe Darcy-Weisbach friction only).
@@ -467,7 +467,7 @@
 
   <!-- Minimal Footer -->
   <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-slate-500 border-t border-slate-200 mt-6">
-    Double-Pipe Heat Exchanger Sizing Calculator &mdash; Counterflow LMTD, Dittus-Boelter Convection, and Darcy-Weisbach Hydraulics.
+    Double-Pipe Heat Exchanger Sizing Calculator &mdash; Counterflow LMTD, Regime-Aware Convection, and Darcy-Weisbach Hydraulics.
   </footer>
 
   <!-- Thermal-Hydraulic Solver & Chart Logic -->
@@ -485,33 +485,37 @@
     GEOM.A_i = (Math.PI * GEOM.D_i ** 2) / 4.0;                    // Inner pipe flow area (ft^2)
     GEOM.A_a = (Math.PI * (GEOM.D_ai ** 2 - GEOM.D_o ** 2)) / 4.0; // Annulus flow area (ft^2)
 
+    // Synced constants with Python model
+    const STEAM_SAT_TEMP_F = 212.0;    // Atmospheric steam saturation temp (~1 atm)
+    const NU_LAMINAR_ANNULUS = 5.13;   // Interpolated Nu_ii for D1/D2 = 0.869 (Incropera & DeWitt Table 8.2)
+
     // =========================================================================
-    // 2. Fluid Properties
+    // 2. Fluid Properties (Synced with Python Model)
     // =========================================================================
     const STEAM = {
-      rho: 0.0328, // lbm/ft^3
-      cp: 0.47,    // BTU/(lbm*F)
-      mu: 0.033,   // lbm/(ft*hr)
-      k: 0.016,    // BTU/(hr*ft*F)
-      Pr: 0.97,
+      rho: 0.0328,   // lbm/ft^3 (~300 F, 1 atm)
+      cp: 0.464,     // BTU/(lbm*R)
+      nu: 2.91e-4,   // kinematic viscosity (ft^2/s)
+      k: 0.0169,     // BTU/(hr*ft*R)
+      Pr: 0.96,
     };
 
     const COOLANTS = {
       water: {
         name: 'Water',
-        rho: 62.2,
-        cp: 1.00,
-        mu: 1.85,
-        k: 0.355,
-        Pr: 5.2,
+        rho: 61.99,  // lbm/ft^3 (~100 F)
+        cp: 0.998,   // BTU/(lbm*R)
+        nu: 7.39e-6, // kinematic viscosity (ft^2/s)
+        k: 0.364,    // BTU/(hr*ft*R)
+        Pr: 4.52,
       },
       glycol: {
-        name: 'Ethylene Glycol (50%)',
-        rho: 66.5,
-        cp: 0.81,
-        mu: 7.50,
-        k: 0.230,
-        Pr: 26.4,
+        name: 'Ethylene Glycol',
+        rho: 67.83,  // lbm/ft^3 (132 F table)
+        cp: 0.612,   // BTU/(lbm*R)
+        nu: 5.11e-5, // kinematic viscosity (ft^2/s)
+        k: 0.150,    // BTU/(hr*ft*R)
+        Pr: 51.0,
       },
     };
 
@@ -519,11 +523,6 @@
     // 3. Governing Physics Functions
     // =========================================================================
 
-    /**
-     * Darcy friction factor:
-     * - Laminar (Re < 2300): f = 64 / Re
-     * - Turbulent (Re >= 2300): Swamee-Jain explicit equation
-     */
     function darcyFrictionFactor(Re, D_ft, eps_ft) {
       if (Re <= 0) return 0;
       if (Re < 2300) {
@@ -534,7 +533,9 @@
     }
 
     function flowRegimeLabel(Re) {
-      return Re < 2300 ? 'Laminar' : 'Turbulent';
+      if (Re < 2300) return 'Laminar';
+      if (Re < 10000) return 'Transitional';
+      return 'Turbulent';
     }
 
     /**
@@ -544,10 +545,16 @@
       const cool = COOLANTS[coolantKey];
 
       if (isNaN(T_s_in) || isNaN(T_s_out) || isNaN(T_c_in)) {
-        return { error: 'Please enter valid numeric temperatures.' };
+        return { errorTitle: 'Invalid Input', error: 'Please enter valid numeric temperatures.' };
       }
       if (T_s_in <= T_s_out) {
-        return { error: 'Steam Inlet Temp must be higher than Target Steam Outlet Temp.' };
+        return { errorTitle: 'Invalid Temperatures', error: 'Steam Inlet Temp must be higher than Target Steam Outlet Temp.' };
+      }
+      if (T_s_out < STEAM_SAT_TEMP_F) {
+        return {
+          errorTitle: 'OUT OF RANGE (Condensation)',
+          error: `Target Steam Outlet (${T_s_out.toFixed(1)}°F) is below the ~1 atm saturation temperature (${STEAM_SAT_TEMP_F}°F). Condensation begins at 212°F, invalidating the single-phase sensible heat model.`,
+        };
       }
 
       // Energy balance
@@ -559,6 +566,7 @@
       const dt2 = T_s_out - T_c_in;
       if (dt1 <= 0 || dt2 <= 0) {
         return {
+          errorTitle: 'Temperature Cross / Invalid Operating Condition',
           error: `Temperature cross detected (ΔT₁ = ${dt1.toFixed(1)}°F, ΔT₂ = ${dt2.toFixed(1)}°F). Coolant flow rate is too low or coolant inlet temperature is too high.`,
         };
       }
@@ -568,16 +576,25 @@
       const V_s = (m_s / 3600.0) / (STEAM.rho * GEOM.A_i);
       const V_c = (m_c / 3600.0) / (cool.rho * GEOM.A_a);
 
-      // Reynolds numbers
-      const Re_s = (STEAM.rho * (V_s * 3600.0) * GEOM.D_i) / STEAM.mu;
-      const Re_c_heat = (cool.rho * (V_c * 3600.0) * GEOM.D_e) / cool.mu;
-      const Re_c_hyd = (cool.rho * (V_c * 3600.0) * GEOM.D_h) / cool.mu;
+      // Reynolds numbers (synced with Python: V * D / nu)
+      const Re_s = (V_s * GEOM.D_i) / STEAM.nu;
+      const Re_c_heat = (V_c * GEOM.D_e) / cool.nu;
+      const Re_c_hyd = (V_c * GEOM.D_h) / cool.nu;
 
-      // Dittus-Boelter convection (n = 0.3 cooling steam, n = 0.4 heating coolant)
+      // Nusselt numbers & convection coefficients
       const Nu_s = 0.023 * Math.pow(Re_s, 0.8) * Math.pow(STEAM.Pr, 0.3);
-      const Nu_c = 0.023 * Math.pow(Re_c_heat, 0.8) * Math.pow(cool.Pr, 0.4);
       const h_i = (Nu_s * STEAM.k) / GEOM.D_i;
-      const h_o = (Nu_c * cool.k) / GEOM.D_e;
+
+      let Nu_c, h_o, annulusRegime;
+      if (Re_c_hyd < 2300.0) {
+        Nu_c = NU_LAMINAR_ANNULUS;
+        h_o = (Nu_c * cool.k) / GEOM.D_h;
+        annulusRegime = 'Laminar';
+      } else {
+        Nu_c = 0.023 * Math.pow(Re_c_heat, 0.8) * Math.pow(cool.Pr, 0.4);
+        h_o = (Nu_c * cool.k) / GEOM.D_e;
+        annulusRegime = Re_c_heat < 10000.0 ? 'Transitional' : 'Turbulent';
+      }
 
       // Thermal resistances & required length
       const r_gas = (GEOM.D_o / GEOM.D_i) / h_i;
@@ -611,6 +628,7 @@
         Re_s,
         Re_c_hyd,
         Re_c_heat,
+        annulusRegime,
         f_s,
         f_c,
         h_i,
@@ -647,6 +665,7 @@
       valFouling: document.getElementById('val-fouling'),
       btnReset: document.getElementById('btn-reset'),
       alertBanner: document.getElementById('alert-banner'),
+      alertTitle: document.getElementById('alert-title'),
       alertMessage: document.getElementById('alert-message'),
       kpiLength: document.getElementById('kpi-length'),
       kpiLenTin: document.getElementById('kpi-len-tin'),
@@ -705,7 +724,7 @@
               tension: 0.2,
             },
             {
-              label: 'Ethylene Glycol (50%)',
+              label: 'Ethylene Glycol',
               data: [],
               borderColor: '#64748b', // slate-500
               backgroundColor: '#64748b',
@@ -827,12 +846,12 @@
 
       if (chartMetric === 'length') {
         el.chartTitle.textContent = 'Required Pipe Length vs. Coolant Mass Flow Rate';
-        el.chartSubtitle.textContent = 'Compares Water (solid) vs. Ethylene Glycol 50% (dashed) at the current operating conditions.';
+        el.chartSubtitle.textContent = 'Compares Water (solid) vs. Ethylene Glycol (dashed) at the current operating conditions.';
         el.chartPowerNote.classList.add('hidden');
         hxChart.options.scales.y.title.text = 'Required Pipe Length (ft)';
       } else {
         el.chartTitle.textContent = 'Coolant Pumping Power vs. Coolant Mass Flow Rate';
-        el.chartSubtitle.textContent = 'Ideal hydraulic pumping power comparing Water (solid) vs. Ethylene Glycol 50% (dashed).';
+        el.chartSubtitle.textContent = 'Ideal hydraulic pumping power comparing Water (solid) vs. Ethylene Glycol (dashed).';
         el.chartPowerNote.classList.remove('hidden');
         hxChart.options.scales.y.title.text = 'Ideal Pumping Power (W)';
       }
@@ -912,6 +931,7 @@
 
         if (res.error) {
           el.alertBanner.classList.remove('hidden');
+          el.alertTitle.textContent = res.errorTitle || 'Invalid Operating Condition';
           el.alertMessage.textContent = res.error;
           clearOutputs();
           updateChart(inputs, null);
@@ -951,11 +971,11 @@
         el.tblVs.textContent = res.V_s.toFixed(2);
         el.tblVc.textContent = res.V_c.toFixed(2);
         el.tblRes.textContent = `${Math.round(res.Re_s).toLocaleString()} (${flowRegimeLabel(res.Re_s)})`;
-        el.tblRec.textContent = `${Math.round(res.Re_c_hyd).toLocaleString()} (${flowRegimeLabel(res.Re_c_hyd)})`;
+        el.tblRec.textContent = `${Math.round(res.Re_c_hyd).toLocaleString()} (${res.annulusRegime})`;
         el.tblFs.textContent = res.f_s.toFixed(4);
         el.tblFc.textContent = res.f_c.toFixed(4);
         el.tblHi.textContent = res.h_i.toFixed(2);
-        el.tblHo.textContent = res.h_o.toFixed(1);
+        el.tblHo.textContent = res.h_o.toFixed(2);
         el.tblTsout.textContent = `${res.T_s_out.toFixed(1)}°F`;
         el.tblTcout.textContent = `${res.T_c_out.toFixed(1)}°F`;
         el.tblDps.textContent = res.dP_s.toFixed(3);
@@ -966,6 +986,7 @@
         updateChart(inputs, res);
       } catch (err) {
         el.alertBanner.classList.remove('hidden');
+        el.alertTitle.textContent = 'Solver Error';
         el.alertMessage.textContent = `Solver error: ${err.message}`;
       }
     }
@@ -974,10 +995,10 @@
       el.coolant.value = 'water';
       el.mSteam.value = '1100';
       el.mCoolant.value = '6000';
-      el.tSteamIn.value = '350.0';
+      el.tSteamIn.value = '380.0';
       el.tSteamOut.value = '215.0';
-      el.tCoolIn.value = '70.0';
-      el.fouling.value = '0.0005';
+      el.tCoolIn.value = '80.0';
+      el.fouling.value = '0';
       el.roughness.value = '0.00015';
       updateCalculator();
     }
