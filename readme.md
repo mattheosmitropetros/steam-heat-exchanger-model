@@ -1,74 +1,61 @@
-# Double-Pipe Heat Exchanger Thermal-Hydraulic Model
+# Furnace Exhaust (Steam) Double-Pipe Heat Exchanger
 
-A modular, parametric Python tool for sizing and analyzing industrial double-pipe heat exchangers. Developed to extend a steady-state Excel course model into a standalone engineering design script, this project evaluates the thermal and hydraulic performance of a furnace exhaust cooler for safe carbon monoxide (CO) monitoring in a steel annealing facility.
+A thermal-hydraulic design model and interactive browser calculator for sizing a counterflow double-pipe heat exchanger used as a steel annealing furnace exhaust cooler. The system cools hot furnace exhaust gas (modeled as steam at $\sim 1\text{ atm}$) from $380^\circ\text{F}$ to a safe target of $\le 215^\circ\text{F}$ to protect downstream carbon monoxide (CO) monitoring sensors.
 
-## Visual Summary
+## Repository Contents
 
-*Figure 1: Parametric comparison of Water vs. Ethylene Glycol coolants across exchanger length, coolant mass flow rate, and Darcy-Weisbach pressure drop (*$\Delta P$*).*
+* **`steam_heat_exchanger_design.py`** — Python thermal-hydraulic solver that evaluates counterflow/parallel-flow performance, Darcy-Weisbach pressure drops, and generates a 3-panel sensitivity plot (`steam_exchanger_design.png`).
+* **`index.html`** — Interactive browser-based sizing calculator synced line-for-line with the Python physics, fluid properties, and saturation guard.
 
-## Problem Statement & Design Constraints
+---
 
-During steel coil annealing, natural gas furnaces emit hot exhaust gases that must be sampled to detect elevated CO levels from malfunctioning burners. To protect gas-monitoring sensors, the exhaust stream must be cooled before sampling without causing excessive backpressure:
+## Fixed Pipe Geometry
 
-* **Hot Fluid:** Furnace exhaust gas modeled as steam ($\sim 1\text{ atm}$, $\dot{m}_w = 1{,}100\text{ lbm/hr}$, $T_1 = 380^\circ\text{F}$)
+Standard Schedule 40 carbon steel concentric double-pipe configuration ($\epsilon = 1.5 \times 10^{-4}\text{ ft}$):
 
-* **Thermal Target:** Cool exhaust to $T_2 \le 215^\circ\text{F}$
+* **Inner Pipe (Hot Exhaust / Steam):** $3\text{"}$ Sch 40 ($\text{ID}_p = 3.068\text{ in}$, $\text{OD}_p = 3.500\text{ in}$)
+* **Outer Annulus (Liquid Coolant):** $4\text{"}$ Sch 40 ($\text{ID}_a = 4.026\text{ in}$, $D_h = 0.526\text{ in}$, $D_e = 1.131\text{ in}$)
 
-* **Hydraulic Constraint:** Maintain low frictional pressure drop ($\Delta P < 1\text{ psi}$) to avoid choking exhaust flow or requiring oversized pumps
+---
 
-* **Selected Hardware:** $3\text{"}$ inner pipe inside $4\text{"}$ outer pipe (Schedule 40 commercial steel, $\epsilon = 1.5 \times 10^{-4}\text{ ft}$), ASME B36.10M
+## Governing Physics & Correlations
 
-* **Coolant Tradeoff:** Water vs. Ethylene Glycol in the annulus ($80^\circ\text{F}$ inlet, $6{,}000\text{ lbm/hr}$ baseline)
+* **Inner Pipe Convection:** Turbulent flow ($Re_p = 159{,}426$), modeled with Dittus-Boelter ($n = 0.3$ for cooling).
+* **Annulus Convection (Regime-Aware Switch):**
+  * **Laminar ($Re_{D_h} < 2{,}300$):** Uses constant fully developed laminar Nusselt number $Nu_{ii} = 5.13$ (interpolated for $D_1/D_2 = 3.500/4.026 = 0.869$ from Incropera & DeWitt Table 8.2) evaluated with hydraulic diameter $D_h$.
+  * **Turbulent ($Re_{D_h} \ge 2{,}300$):** Uses Dittus-Boelter ($n = 0.4$ for heating) evaluated with heat-transfer equivalent diameter $D_e$.
+* **Hydraulics:** Darcy-Weisbach pressure drop using $f = 64/Re$ for laminar flow and Swamee-Jain for turbulent flow.
 
-## Key Results & Engineering Takeaways
+---
 
-### Counterflow Performance Summary ($6{,}000\text{ lbm/hr}$ Coolant)
+## Baseline Results Summary
 
-| Metric | Water Coolant | Ethylene Glycol Coolant | 
-| ----- | ----- | ----- | 
-| **Overall** $U_o$ **(**$\text{BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$**)** | $18.19$ | $15.44$ | 
-| **Min. Length to Hit** $T_2 \le 215^\circ\text{F}$ | $\sim 26\text{ ft}$ | $\sim 31\text{ ft}$ | 
-| **Steam** $T_2$ **at** $30\text{ ft}$ | $196.07^\circ\text{F}$ (PASS) | $215.45^\circ\text{F}$ (FAIL) | 
-| **Heat Duty** $q$ **at** $30\text{ ft}$ | $93.88\text{ kBTU/hr}$ | $83.99\text{ kBTU/hr}$ | 
-| **Steam** $\Delta P$ **at** $30\text{ ft}$ | $0.270\text{ psi}$ | $0.270\text{ psi}$ | 
-| **Coolant** $\Delta P$ **at** $30\text{ ft}$ | $0.273\text{ psi}$ | $0.425\text{ psi}$ | 
+**Operating Conditions:** $1{,}100\text{ lbm/hr}$ steam @ $380^\circ\text{F}$ inlet | $6{,}000\text{ lbm/hr}$ coolant @ $80^\circ\text{F}$ inlet | Clean pipe ($R_f = 0$)
 
-### Engineering Decisions & Tradeoffs
+| Coolant | Annulus $Re_{D_h}$ (Regime) | $h_p$ ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | $h_a$ ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | $U_o$ ($\text{BTU/hr}\cdot\text{ft}^2\cdot^\circ\text{R}$) | Thermal Performance |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Water** | $7{,}386$ (Turbulent) | $19.12$ | $372.66$ | $18.19$ | Meets target in **25–26 ft** ($219.83^\circ\text{F}$ at $24\text{ ft}$; condenses at $30\text{ ft}$) |
+| **Ethylene Glycol** | $976$ (Laminar) | $19.12$ | $17.56$ | $9.15$ | Only reaches $249.37^\circ\text{F}$ at $36\text{ ft}$ (requires $> 36\text{ ft}$) |
 
-1. **Pipe Sizing for Gas-Phase Hydraulics:** Stepping up to $3\text{"} \times 4\text{"}$ Sch 40 steel keeps low-density steam velocity at a manageable $181.5\text{ ft/s}$ and limits steam-side $\Delta P$ to $0.27\text{ psi}$ at $30\text{ ft}$.
+### Key Engineering Takeaway
+With turbulent water, the inner gas film accounts for $\sim 95\%$ of total thermal resistance, so upgrading the coolant side has minimal impact. When ethylene glycol drops into the laminar regime ($Re_{D_h} = 976$), its convective coefficient ($h_a = 17.56$) falls below the steam-side coefficient ($h_p = 19.12$), cutting the overall heat transfer coefficient $U_o$ in half and significantly increasing the required exchanger length.
 
-2. **Coolant Selection - Water vs. Ethylene Glycol:** Water hits the $215^\circ\text{F}$ target with a shorter length design ($\sim 26\text{ ft}$ vs. $31\text{ ft}$), requires $\sim 3\times$ less coolant flow at $30\text{ ft}$, and cuts coolant pressure drop by $36\%$.
+---
 
-3. **Identifying the Thermal Bottleneck:** Because gas-phase steam has a much lower convection coefficient ($h_p = 19.1\text{ BTU/(hr}\cdot\text{ft}^2\cdot^\circ\text{R)}$) than either liquid coolant, the inner steam side accounts for $\sim 95\%$ of total thermal resistance with water.
+## Model Limitations & Operational Notes
 
-## Methodology & Governing Equations
+* **Single-Phase & Dew-Point Note:** Modeling the exhaust as pure steam at $\sim 1\text{ atm}$ sets the saturation limit at $212^\circ\text{F}$, leaving a narrow $3^\circ\text{F}$ single-phase window below the $215^\circ\text{F}$ CO-monitor target (and risking local pipe-wall condensation against $80^\circ\text{F}$ coolant). In a real furnace exhaust mixture ($\text{N}_2$, $\text{CO}_2$, $\text{CO}$, and lower water-vapor partial pressure), the dew point is significantly lower ($\sim 120^\circ\text{F}\text{–}160^\circ\text{F}$), widening the practical operating window. Both the Python script and browser calculator flag $T_2 < 212^\circ\text{F}$ as `OUT OF RANGE (Condensation)` strictly to enforce single-phase sensible cooling equation ($q = \dot{m}c_p\Delta T$) validity.
+* **Pressure Drop Scope:** Calculated $\Delta P$ and ideal hydraulic pumping power ($\dot{W}_p = \dot{V}\Delta P$) reflect straight-pipe Darcy-Weisbach friction only and exclude minor losses (bends, fittings, valves) and pump/motor efficiencies.
 
-* **Convection (Dittus-Boelter):** $Nu = 0.023 \, Re^{0.8} Pr^n$ ($n = 0.3$ cooling, $n = 0.4$ heating)
+---
 
-* **Overall Heat Transfer Coefficient:** $\dfrac{1}{U_o} = \dfrac{1}{h_p} + \dfrac{1}{h_a}$
+## How to Run
 
-* **Heat Duty & Flow Arrangements:** Closed-form analytical solutions for both **Counterflow** and **Parallel Flow** outlet temperatures ($T_2, t_2$) and heat duty $q = \dot{m}_w C_{pw} (T_1 - T_2) = \dot{m}_c C_{pc} (t_2 - t_1)$
-
-* **Hydraulic Losses (Darcy-Weisbach):** $\Delta P = f \cdot \dfrac{L}{D} \cdot \dfrac{\rho V^2}{2 g_c \cdot 144}$, using the Swamee-Jain friction factor for turbulent flow and $64/Re$ for laminar flow ($D_h$ for annulus friction, $D_e$ for annulus heat transfer)
-
-## Model Assumptions
-
-To keep the solver fast and transparent, the current model assumes:
-
-* Steady-state operation
-
-* Constant fluid properties evaluated at average bulk temperatures
-
-* Negligible fouling and pipe wall conduction resistance
-
-* Sensible heat transfer only (no phase change)
-
-## Getting Started
-
-Install `matplotlib` and run the model script:
-
-```
-pip install matplotlib
+### Python Model
+```bash
 python steam_heat_exchanger_design.py
-
 ```
+*(Requires `matplotlib` for plot generation: `pip install matplotlib`)*
+
+### Interactive Browser Calculator
+Open `index.html` directly in any modern web browser (or host via GitHub Pages).
