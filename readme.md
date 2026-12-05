@@ -45,5 +45,3 @@ Python script (needs `matplotlib` for plots):
 ```bash
 python steam_heat_exchanger_design.py
 ```
-
-Browser calculator: open `index.html` in any browser.
