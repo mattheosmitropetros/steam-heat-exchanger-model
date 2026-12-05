@@ -8,7 +8,7 @@ Thermal-hydraulic model and browser calculator for sizing a counterflow double-p
 - `index.html`: Interactive browser calculator using the same fluid properties, correlations, and $212^\circ\text{F}$ saturation check as the Python script.
 [Launch the Heat Exchanger Calculator](https://mattheosmitropetros.github.io/steam-heat-exchanger-model/)
 
-## Matlibplot
+## Matplotlib
 ![Furnace Exhaust Cooler Design Plots](steam_exchanger_design.png)
 
 ## HX Calculator
