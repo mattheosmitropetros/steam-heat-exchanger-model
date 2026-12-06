@@ -4,7 +4,7 @@ Thermal and hydraulic sizing model for a counterflow double-pipe heat exchanger 
 
 ## Baseline Results
 
-This model compares two coolant options in the outer annulus—**water** and **ethylene glycol** at the same flow rate (6,000 lbm/hr) and inlet temperature (80°F).
+This model compares two coolant options in the outer annulus, water and ethylene glycol at the same flow rate (6,000 lbm/hr) and inlet temperature (80°F).
 
 With water, the annulus stays turbulent and ~95% of the thermal resistance sits on the steam side, so the coolant isn't the bottleneck. With ethylene glycol, higher viscosity drops the annulus into laminar flow ($Re_{D_h} = 976$), dragging its convection coefficient ($h_a$) below the steam side ($h_p$). That cuts $U_o$ in half and pushes the required pipe length past 36 ft.
 
