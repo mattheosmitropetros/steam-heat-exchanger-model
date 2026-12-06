@@ -4,7 +4,7 @@ Thermal-hydraulic model and browser calculator for sizing a counterflow double-p
 
 ## Origin: Base Excel Model vs. Current Code
 
-The original Excel workbook attached in this repo was a basic fixed-length thermal rating sheet. It solved for outlet temperatures ($T_2$, $t_2$) and heat duty ($q$) for counterflow and parallel flow using Dittus-Boelter across the board.
+The original Excel workbook attached in this repo solved for outlet temperatures ($T_2$, $t_2$) and heat duty ($q$) for counterflow and parallel flow using Dittus-Boelter across the board.
 
 When I moved the model into Python and adapted it for the furnace exhaust cooler, I changed a few things, so the numbers in the current scripts won't match the old spreadsheet:
 
