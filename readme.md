@@ -37,9 +37,9 @@ Modeling the exhaust as pure steam at ~1 atm sets the saturation limit at 212°F
 
 ## Base Excel Model vs. Current Code
 
-The original Excel workbook attached in this repo was a basic fixed-length thermal rating sheet. It solved for outlet temperatures ($T_2$, $t_2$) and heat duty ($q$) for counterflow and parallel flow using Dittus-Boelter across the board.
+The original Excel workbook attached in this repo solved for outlet temperatures ($T_2$, $t_2$) and heat duty ($q$) for counterflow and parallel flow using Dittus-Boelter across the board.
 
-When I moved the model into Python and adapted it for the furnace exhaust cooler, I changed a few things, so the numbers in the current scripts won't match the old spreadsheet:
+Compared to the Python script, a few things were changed to add depth to the project: 
 
 * Set up the 3" in 4" Sch 40 steel geometry and fluid properties to cool 1,100 lbm/hr of 380°F exhaust (modeled as steam) to ≤215°F, comparing water and ethylene glycol.
 * Added a laminar annulus switch ($Nu_{ii} = 5.13$ using $D_h$ when $Re_{D_h} < 2{,}300$) because glycol drops into laminar flow ($Re_{D_h} = 976$), where Dittus-Boelter overpredicts heat transfer.
