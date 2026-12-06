@@ -1,6 +1,6 @@
 # Furnace Exhaust Double-Pipe Heat Exchanger
 
-Thermal-hydraulic model and browser calculator for sizing a counterflow double-pipe heat exchanger (3" Sch 40 steel pipe inside a 4" Sch 40 steel pipe). The goal is to cool steel annealing furnace exhaust (modeled as steam at ~1 atm) from $380^\circ\text{F}$ down to $\le 215^\circ\text{F}$ so it doesn't damage downstream CO monitoring sensors.
+Thermal-hydraulic model and browser calculator for sizing a counterflow double-pipe heat exchanger. The goal is to cool steel annealing furnace exhaust (modeled as steam at ~1 atm) from $380^\circ\text{F}$ down to $\le 215^\circ\text{F}$ so it doesn't damage downstream CO monitoring sensors.
 
 ## Origin: Base Excel Model vs. Current Code
 
