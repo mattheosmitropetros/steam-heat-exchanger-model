@@ -4,7 +4,9 @@ Thermal and hydraulic sizing model for a counterflow double-pipe heat exchanger 
 
 ## Baseline Results
 
-With turbulent water, about 95% of the thermal resistance is on the steam side, so upgrading the coolant barely changes $U_o$. Once ethylene glycol drops into laminar flow ($Re_{D_h} = 976$), its convection coefficient ($h_a$) falls below the steam side ($h_p$), cutting $U_o$ in half and pushing the required length past 36 ft.
+This model compares two coolant options in the outer annulus—**water** and **ethylene glycol** at the same flow rate (6,000 lbm/hr) and inlet temperature (80°F).
+
+With water, the annulus stays turbulent and ~95% of the thermal resistance sits on the steam side, so the coolant isn't the bottleneck. With ethylene glycol, higher viscosity drops the annulus into laminar flow ($Re_{D_h} = 976$), dragging its convection coefficient ($h_a$) below the steam side ($h_p$). That cuts $U_o$ in half and pushes the required pipe length past 36 ft.
 
 *Conditions: 1,100 lbm/hr steam at 380°F | 6,000 lbm/hr coolant at 80°F | Clean pipe (Rf = 0) | Coefficients in BTU/(hr·ft²·°R)*
 
