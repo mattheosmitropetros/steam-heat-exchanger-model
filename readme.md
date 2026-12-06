@@ -6,7 +6,7 @@ Thermal and hydraulic sizing model for a counterflow double-pipe heat exchanger 
 
 With turbulent water, about 95% of the thermal resistance is on the steam side, so upgrading the coolant barely changes $U_o$. Once ethylene glycol drops into laminar flow ($Re_{D_h} = 976$), its convection coefficient ($h_a$) falls below the steam side ($h_p$), cutting $U_o$ in half and pushing the required length past 36 ft.
 
-*Conditions: 1,100 lbm/hr steam at 380°F | 6,000 lbm/hr coolant at 80°F | Clean pipe (Rf = 0) | Coefficients in BTU/(hr·ft²·°R)*
+*Conditions: 1,100 lbm/hr steam at 380°F | 6,000 lbm/hr coolant at 80°F | Clean pipe $(R_f = 0)$ | Coefficients in BTU/(hr·ft²·°R)*
 
 | Coolant | Annulus $Re_{D_h}$ | $h_p$ | $h_a$ | $U_o$ | Sizing Result (Target $\le 215^\circ\text{F}$) |
 | :--- | :--- | :---: | :---: | :---: | :--- |
