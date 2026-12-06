@@ -2,12 +2,16 @@
 
 Thermal-hydraulic model and browser calculator for sizing a counterflow double-pipe heat exchanger (3" Sch 40 steel pipe inside a 4" Sch 40 steel pipe). The goal is to cool steel annealing furnace exhaust (modeled as steam at ~1 atm) from $380^\circ\text{F}$ down to $\le 215^\circ\text{F}$ so it doesn't damage downstream CO monitoring sensors.
 
-## Origin & Progression (Excel Baseline vs. Current Model)
+## Origin: Base Excel Model vs. Current Code
 
-This project started from a base Excel double-pipe heat exchanger workbook (attached in this repo) that performed fixed-length thermal rating—calculating outlet temperatures ($T_2$, $t_2$) and heat duty ($q$) for counterflow and parallel flow using Dittus-Boelter convection.
+The original Excel workbook attached in this repo was a basic fixed-length thermal rating sheet. It solved for outlet temperatures ($T_2$, $t_2$) and heat duty ($q$) for counterflow and parallel flow using Dittus-Boelter across the board.
 
-When adapting the workbook to the steel-annealing furnace exhaust cooler and translating it into Python and JavaScript, several additions and corrections were made. Because of this, outputs in the current Python script and web calculator will intentionally differ from the original spreadsheet:
+When I moved the model into Python and adapted it for the furnace exhaust cooler, I changed a few things, so the numbers in the current scripts won't match the old spreadsheet:
 
+* Set up the 3" in 4" Sch 40 steel geometry and fluid properties to cool 1,100 lbm/hr of 380°F exhaust (modeled as steam) to ≤215°F, comparing water and ethylene glycol.
+* Added a laminar annulus switch ($Nu_{ii} = 5.13$ using $D_h$ when $Re_{D_h} < 2{,}300$) because glycol drops into laminar flow ($Re_{D_h} = 976$), where Dittus-Boelter overpredicts heat transfer.
+* Added a 212°F saturation check (~1 atm) to flag where pure steam starts condensing and the single-phase equations stop working.
+* Added Darcy-Weisbach pressure drop ($64/Re$ laminar, Swamee-Jain turbulent) and ideal pumping power ($\dot{W}_p = \dot{V}\Delta P$), which weren't in the Excel file.
 * **Application & Coolant Comparison:** Adapted the geometry (3" in 4" Sch 40 steel) and fluid properties to cool 1,100 lbm/hr of 380°F exhaust (modeled as steam) to ≤215°F, comparing water against ethylene glycol.
 * **Laminar Annulus Correction:** The base spreadsheet assumed turbulent Dittus-Boelter convection across all cases. Because ethylene glycol drops into laminar flow ($Re_{D_h} = 976$), the current model switches to a laminar annulus Nusselt number ($Nu_{ii} = 5.13$ on $D_h$) below $Re_{D_h} = 2{,}300$.
 * **Single-Phase Saturation Guard:** Added a 212°F (~1 atm) condensation check to flag where sensible-heat equations stop being physically valid for pure steam.
