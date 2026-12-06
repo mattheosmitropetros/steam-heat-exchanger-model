@@ -2,8 +2,19 @@
 
 Thermal-hydraulic model and browser calculator for sizing a counterflow double-pipe heat exchanger (3" Sch 40 steel pipe inside a 4" Sch 40 steel pipe). The goal is to cool steel annealing furnace exhaust (modeled as steam at ~1 atm) from $380^\circ\text{F}$ down to $\le 215^\circ\text{F}$ so it doesn't damage downstream CO monitoring sensors.
 
+## Origin & Progression (Excel Baseline vs. Current Model)
+
+This project started from a base Excel double-pipe heat exchanger workbook (attached in this repo) that performed fixed-length thermal rating—calculating outlet temperatures ($T_2$, $t_2$) and heat duty ($q$) for counterflow and parallel flow using Dittus-Boelter convection.
+
+When adapting the workbook to the steel-annealing furnace exhaust cooler and translating it into Python and JavaScript, several additions and corrections were made. Because of this, outputs in the current Python script and web calculator will intentionally differ from the original spreadsheet:
+
+* **Application & Coolant Comparison:** Adapted the geometry (3" in 4" Sch 40 steel) and fluid properties to cool 1,100 lbm/hr of 380°F exhaust (modeled as steam) to ≤215°F, comparing water against ethylene glycol.
+* **Laminar Annulus Correction:** The base spreadsheet assumed turbulent Dittus-Boelter convection across all cases. Because ethylene glycol drops into laminar flow ($Re_{D_h} = 976$), the current model switches to a laminar annulus Nusselt number ($Nu_{ii} = 5.13$ on $D_h$) below $Re_{D_h} = 2{,}300$.
+* **Single-Phase Saturation Guard:** Added a 212°F (~1 atm) condensation check to flag where sensible-heat equations stop being physically valid for pure steam.
+* **Hydraulics & Pumping Power:** Added Darcy-Weisbach pressure drop ($64/Re$ laminar, Swamee-Jain turbulent) and ideal hydraulic pumping power ($\dot{W}_p = \dot{V}\Delta P$), which were not in the original Excel sheet.
 ## Files
 
+- `excel_hx.xlsx`: The original excel model that used water and ethylene glycol 
 - `steam_heat_exchanger_design.py`: Runs the thermal and pressure-drop calculations for water and ethylene glycol across multiple pipe lengths, prints the results table, and outputs a 3-panel plot (`steam_exchanger_design.png`).
 - `index.html`: Interactive browser calculator using the same fluid properties, correlations, and $212^\circ\text{F}$ saturation check as the Python script.
 [Launch the Heat Exchanger Calculator](https://mattheosmitropetros.github.io/steam-heat-exchanger-model/)
