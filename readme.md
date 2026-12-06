@@ -33,7 +33,7 @@ Standard Schedule 40 carbon steel ($\varepsilon = 1.5 \times 10^{-4}\text{ ft}$)
 
 ## Model Limitations (Single-Phase & Dew Point)
 
-Modeling the exhaust as pure steam at ~1 atm sets the saturation limit at 212°F, leaving a narrow 3°F single-phase window below the 215°F CO-monitor target (and risking local pipe-wall condensation against 80°F coolant). In a real furnace exhaust mixture, the lower water-vapor partial pressure drops the dew point well below 212°F, widening the practical operating window; this model flags $T_2 < 212^\circ\text{F}$ strictly to enforce single-phase equation validity.
+Modeling the exhaust as pure steam at ~1 atm sets the saturation limit at 212°F, leaving a narrow 3°F single-phase window below the 215°F CO-monitor target (and risking local pipe-wall condensation against 80°F coolant). In a real furnace exhaust mixture, the lower water-vapor partial pressure drops the dew point well below 212°F. This model flags $T_2 < 212^\circ\text{F}$ strictly to enforce the single-phase assumption.
 
 ## Base Excel Model vs. Current Code
 
