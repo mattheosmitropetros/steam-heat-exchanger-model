@@ -31,7 +31,7 @@ Standard Schedule 40 carbon steel ($\varepsilon = 1.5 \times 10^{-4}\text{ ft}$)
 * **3" Inner Pipe (Steam):** $ID_p = 3.068\text{ in}$, $OD_p = 3.500\text{ in}$
 * **4" Outer Annulus (Coolant):** $ID_a = 4.026\text{ in}$, $D_h = 0.526\text{ in}$, $D_e = 1.131\text{ in}$
 
-## Model Limitations (Single-Phase & Dew Point)
+## Model Limitations
 
 Modeling the exhaust as pure steam at ~1 atm sets the saturation limit at 212°F, leaving a narrow 3°F single-phase window below the 215°F CO-monitor target and risks steam condensation. In a real furnace exhaust mixture, the lower water-vapor partial pressure drops the dew point well below 212°F. This model flags $T_2 < 212^\circ\text{F}$ strictly to enforce the single-phase assumption.
 
