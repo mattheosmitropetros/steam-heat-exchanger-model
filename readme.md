@@ -47,3 +47,26 @@ Compared to the Python script, a few things were changed to add depth to the pro
 * Added a laminar annulus switch ($Nu_{ii} = 5.13$ using $D_h$ when $Re_{D_h} < 2{,}300$) because glycol drops into laminar flow ($Re_{D_h} = 976$), where Dittus-Boelter overpredicts heat transfer.
 * Added a 212°F saturation check (~1 atm) to flag where pure steam starts condensing and the single-phase equations stop working.
 * Added Darcy-Weisbach pressure drop ($64/Re$ laminar, Swamee-Jain turbulent) and ideal pumping power ($\dot{W}_p = \dot{V}\Delta P$), which weren't in the Excel file.
+
+## Nomenclature
+
+| Symbol | Definition |
+| :--- | :--- |
+| $ID_p, OD_p$ | Inner pipe inside and outside diameters |
+| $ID_a$ | Outer pipe inside diameter |
+| $D_h, D_e$ | Annulus hydraulic and equivalent diameters |
+| $L$ | Heat exchanger length |
+| $\varepsilon$ | Pipe surface roughness |
+| $\dot{m}_h, \dot{m}_c$ | Exhaust and coolant mass flow rates |
+| $c_{p,h}$ | Exhaust specific heat capacity |
+| $T_1, T_2$ | Exhaust inlet and outlet temperatures |
+| $t_1, t_2$ | Coolant inlet and outlet temperatures |
+| $q$ | Heat transfer duty |
+| $\text{LMTD}$ | Log-mean temperature difference |
+| $h_p, h_a$ | Steam-side and coolant-side convection coefficients |
+| $U_o$ | Overall heat transfer coefficient |
+| $R_f$ | Fouling resistance |
+| $Re_{D_h}$ | Annulus Reynolds number |
+| $Nu_{ii}$ | Laminar annulus Nusselt number (inner wall heated) |
+| $f$ | Darcy friction factor |
+| $\Delta P$ | Frictional pressure drop |
